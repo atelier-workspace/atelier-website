@@ -32,17 +32,27 @@ that updates them, with a list of what to check by hand: the roadmap, the
 sketch of the app, the comparison. To record a release by hand:
 
 ```bash
-python3 scripts/set-release.py v0.1.0 2026-12-14
+python3 scripts/set-release.py v0.1.0 2026-12-14 path/to/0.1.0.md
 ```
+
+The workflow also stores the release's notes
+(`atelier-desktop/release-notes/X.Y.Z.md` at the release's tag) in
+`src/release-notes/`, with the date under their title. The build turns
+every file there into the release notes page, `release-notes.html`,
+newest first ([ADR 0050](../atelier-docs/adr/0050-release-notes.md)).
+Their format is described at the top of `scripts/release_notes.py`.
 
 ## Where to find what
 
 ```
 src/
   index.html             the page: its structure and its text
+  release-notes.html     the release notes page; its versions come from release-notes/
+  release-notes/         the notes of each release (X.Y.Z.md), added by the "App release" workflow
   styles/site.css        the site: the app's palette (Blue), paper, sections
   styles/app-sketch.css  the window drawn in the first screen
   styles/coming-from.css "Coming from …?"
+  styles/release-notes.css the release notes page
   scripts/system.js      macOS or Linux, found by itself: the window's buttons, the download buttons
   scripts/app-sketch.js  opening a document, dragging whiteboard cards
   scripts/coming-from.js the facts about each app (the `apps` list) and its animation
@@ -54,6 +64,7 @@ src/
 scripts/
   check.sh               the checks to run before a commit
   build.sh               builds dist/
+  release_notes.py       reads src/release-notes/ for the build (its format is described there)
   serve.sh               builds dist/ and shows it on http://localhost:8000
 ```
 

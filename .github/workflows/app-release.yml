@@ -1,8 +1,9 @@
 # When atelier-desktop publishes a release, its release workflow sends an
 # "app-released" signal here (ADR 0040). This workflow records the new
-# version in src/release.json, on a branch cut from proto, and opens a pull
-# request with what a person must still check by hand: the roadmap, the
-# sketch of the app, the comparison with other apps.
+# version in src/release.json and its release notes in src/release-notes/
+# (ADR 0050), on a branch cut from proto, and opens a pull request with
+# what a person must still check by hand: the roadmap, the sketch of the
+# app, the comparison with other apps.
 #
 # It can also be run by hand, from the Actions tab, to test it or to catch
 # up a release whose signal was lost.
@@ -47,12 +48,20 @@ jobs:
         with:
           ref: proto
 
+      # The notes as they are at the release's tag. atelier-desktop is
+      # public, so the workflow's own token can read it.
+      - name: Fetch the release notes
+        run: |
+          gh api "repos/Atelier-BrainHelper/atelier-desktop/contents/release-notes/${TAG#v}.md?ref=${TAG}" \
+            -H "Accept: application/vnd.github.raw" > "${RUNNER_TEMP}/notes.md"
+
       - name: Record the release
         id: record
         run: |
-          python3 scripts/set-release.py "${TAG}" "${RELEASE_DATE}"
-          # The site already shows this release (a signal sent twice): nothing to do.
-          if git diff --quiet; then
+          python3 scripts/set-release.py "${TAG}" "${RELEASE_DATE}" "${RUNNER_TEMP}/notes.md"
+          # The site already shows this release (a signal sent twice): nothing
+          # to do. `status` also sees the notes, a new file `diff` would miss.
+          if [ -z "$(git status --porcelain)" ]; then
             echo "The site already shows ${TAG}."
             echo "changed=false" >> "${GITHUB_OUTPUT}"
           else
@@ -70,7 +79,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "${branch}"
-          git commit -am "chore: the site shows Atelier ${TAG#v}"
+          git add src/release.json src/release-notes
+          git commit -m "chore: the site shows Atelier ${TAG#v}"
           git push --force origin "${branch}"
 
           theme_line="- [ ] The sketch of the app still looks like the app"
@@ -81,13 +91,15 @@ jobs:
           cat > body.md << EOF
           Atelier ${TAG#v} was released on ${RELEASE_DATE}. This pull request
           updates the version and the date shown on the site
-          (\`src/release.json\`). Before merging, check what can't be updated
-          by itself:
+          (\`src/release.json\`) and adds its release notes
+          (\`src/release-notes/${TAG#v}.md\`). Before merging, check what
+          can't be updated by itself:
 
           - [ ] The roadmap: which phase is done, which is in progress
           ${theme_line}
           - [ ] "Coming from …?" and the full comparison are still true, and their date is recent
           - [ ] The download instructions still match the release notes
+          - [ ] The release notes read well on the page (\`scripts/serve.sh\`, then /release-notes.html)
 
           After merging into \`proto\`, merge \`proto\` into \`main\` to publish.
           EOF

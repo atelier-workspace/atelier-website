@@ -2,7 +2,8 @@
 
 What it does:
 
-- copies `src/index.html` into `dist/`, with every local stylesheet
+- copies each page of `src/` (`index.html`, `release-notes.html`) into
+  `dist/`, with every local stylesheet
   (`<link rel="stylesheet" href="styles/…">`) and every local script
   (`<script src="scripts/…">`) written inside the page, so the browser
   fetches one file instead of seven;
@@ -10,6 +11,8 @@ What it does:
   `<!-- icons … -->` comment, keeping only the icons the page uses;
 - writes the latest release of the app (`src/release.json`) where the
   page says `{{release.tag}}` or `{{release.date}}`;
+- puts the versions of `src/release-notes/` where the page has its
+  `<!-- release notes … -->` comment (`scripts/release_notes.py`);
 - copies the other files the page needs (images, fonts, licences) as
   they are.
 
@@ -28,12 +31,17 @@ import shutil
 import sys
 from pathlib import Path
 
+from release_notes import release_notes_html
+
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "src"
 
 STYLESHEET = re.compile(r'<link rel="stylesheet" href="(styles/[^"]+)">\n?')
 SCRIPT = re.compile(r'<script src="(scripts/[^"]+)"></script>\n?')
 ICONS_SLOT = re.compile(r"<!-- icons\b.*?-->\n?")
+RELEASE_NOTES_SLOT = re.compile(r"<!-- release notes\b.*?-->\n?")
+# The pages of the site, each built on its own.
+PAGES = ["index.html", "release-notes.html"]
 USED_ICON = re.compile(r'href="#i-([a-z0-9-]+)"')
 RELEASE_FIELD = re.compile(r"\{\{release\.([a-z]+)\}\}")
 # Files the page uses, copied as they are: path in src/ -> path in the site.
@@ -115,19 +123,25 @@ def fill_release(page: str) -> str:
     return RELEASE_FIELD.sub(field_value, page)
 
 
+def assemble(page_name: str) -> str:
+    """One page of `src/`, with everything it needs written inside it."""
+    page = (SOURCE / page_name).read_text(encoding="utf-8")
+    page = STYLESHEET.sub(inline_stylesheet, page)
+    page = SCRIPT.sub(inline_script, page)
+    page = fill_release(page)
+    page = RELEASE_NOTES_SLOT.sub(lambda _: release_notes_html(SOURCE / "release-notes"), page, count=1)
+    # The sprite is built last, so icons used by the scripts count too.
+    return ICONS_SLOT.sub(lambda _: icon_sprite(page), page, count=1)
+
+
 def main() -> None:
     output = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "dist"
     if output.exists():
         shutil.rmtree(output)
     output.mkdir(parents=True)
 
-    page = (SOURCE / "index.html").read_text(encoding="utf-8")
-    page = STYLESHEET.sub(inline_stylesheet, page)
-    page = SCRIPT.sub(inline_script, page)
-    page = fill_release(page)
-    # The sprite is built last, so icons used by the scripts count too.
-    page = ICONS_SLOT.sub(lambda _: icon_sprite(page), page, count=1)
-    (output / "index.html").write_text(page, encoding="utf-8")
+    for page_name in PAGES:
+        (output / page_name).write_text(assemble(page_name), encoding="utf-8")
 
     for source_path, site_path in ASSETS.items():
         source, destination = SOURCE / source_path, output / site_path

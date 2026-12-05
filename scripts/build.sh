@@ -32,9 +32,11 @@ if ! command -v minify >/dev/null; then
 fi
 
 step "Compressing"
-before=$(wc -c < dist/index.html)
-minify --html-keep-document-tags --html-keep-end-tags -o dist/index.html dist/index.html
-after=$(wc -c < dist/index.html)
-echo "index.html: $before -> $after bytes ($(gzip -9c dist/index.html | wc -c | tr -d ' ') once gzipped)"
+for page in dist/*.html; do
+    before=$(wc -c < "$page")
+    minify --html-keep-document-tags --html-keep-end-tags -o "$page" "$page"
+    after=$(wc -c < "$page")
+    echo "$(basename "$page"): $before -> $after bytes ($(gzip -9c "$page" | wc -c | tr -d ' ') once gzipped)"
+done
 
 printf '\n\033[1;32mBuilt dist/.\033[0m\n'

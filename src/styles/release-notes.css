@@ -1,0 +1,147 @@
+/* The release notes page (ADR 0050): one band per version, its name and
+   date in a narrow column on the left, its notes on the right, like the
+   page's other sections. Each kind of change has a dot of its own colour:
+   the accent for what is added, the roadmap's "done" green for what is
+   improved, its "partly" amber for what is fixed, grey for known issues. */
+
+.versions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  padding: 0 clamp(16px,4vw,48px) clamp(24px,3vw,40px);
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.versions a {
+  text-decoration: none;
+  padding: 4px 8px;
+  border: 1px solid var(--stroke);
+  border-radius: 6px;
+}
+
+.versions a:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.release {
+  display: grid;
+  grid-template-columns: minmax(0,220px) minmax(0,1fr);
+  gap: 32px;
+}
+
+.release-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  align-items: baseline;
+  gap: 6px 10px;
+}
+
+/* The name stays in view while its notes scroll by, under the sticky
+   navigation bar. */
+@media(min-width:721px) {
+  .release-head {
+    position: sticky;
+    top: 88px;
+    align-self: start;
+  }
+}
+
+.release-head h2 a {
+  text-decoration: none;
+}
+
+.release-head h2 a:hover {
+  color: var(--accent);
+}
+
+.latest {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--cta-soft);
+  color: var(--cta-soft-text);
+}
+
+.release-head time {
+  flex-basis: 100%;
+  color: var(--text-muted);
+}
+
+.release-links {
+  flex-basis: 100%;
+  display: grid;
+  gap: 2px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.release-body {
+  display: grid;
+  gap: 28px;
+  max-width: 68ch;
+}
+
+.change h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 13px/1 Inter,system-ui,sans-serif;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.change h3::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dot-colour);
+}
+
+.added {
+  --dot-colour: var(--accent);
+}
+
+.improved {
+  --dot-colour: var(--ok);
+}
+
+.fixed {
+  --dot-colour: var(--warn);
+}
+
+.known-issues {
+  --dot-colour: var(--text-muted);
+}
+
+.change ul {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+}
+
+.change li::marker {
+  color: var(--text-muted);
+}
+
+.release-body code {
+  font: 14px "Lilex",ui-monospace,monospace;
+  color: var(--inline-code);
+  background: var(--code-bg);
+  border-radius: 4px;
+  padding: 1px 4px;
+}
+
+@media(max-width:720px) {
+  .release {
+    grid-template-columns: minmax(0,1fr);
+    gap: 18px;
+  }
+}
