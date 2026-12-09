@@ -1,8 +1,11 @@
 # When atelier-desktop publishes a release, its release workflow sends an
 # "app-released" signal here (ADR 0040). This workflow records the new
-# version in src/release.json, on a branch cut from proto, and opens a pull
-# request with what a person must still check by hand: the roadmap, the
-# sketch of the app, the comparison with other apps.
+# version in src/release.json, on a branch cut from proto, and opens a
+# pull request with
+# what a person must still check by hand: the roadmap, the sketch of the
+# app, the comparison with other apps. The release notes need no pull
+# request: the site build reads them from atelier-desktop (ADR 0050); the
+# website workflow rebuilds the site on the same signal.
 #
 # It can also be run by hand, from the Actions tab, to test it or to catch
 # up a release whose signal was lost.
@@ -51,8 +54,9 @@ jobs:
         id: record
         run: |
           python3 scripts/set-release.py "${TAG}" "${RELEASE_DATE}"
-          # The site already shows this release (a signal sent twice): nothing to do.
-          if git diff --quiet; then
+          # The site already shows this release (a signal sent twice): nothing
+          # to do.
+          if [ -z "$(git status --porcelain)" ]; then
             echo "The site already shows ${TAG}."
             echo "changed=false" >> "${GITHUB_OUTPUT}"
           else
@@ -70,7 +74,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "${branch}"
-          git commit -am "chore: the site shows Atelier ${TAG#v}"
+          git add src/release.json
+          git commit -m "chore: the site shows Atelier ${TAG#v}"
           git push --force origin "${branch}"
 
           theme_line="- [ ] The sketch of the app still looks like the app"
@@ -81,13 +86,15 @@ jobs:
           cat > body.md << EOF
           Atelier ${TAG#v} was released on ${RELEASE_DATE}. This pull request
           updates the version and the date shown on the site
-          (\`src/release.json\`). Before merging, check what can't be updated
-          by itself:
+          (\`src/release.json\`). Its release notes need no pull request: the
+          site reads them from atelier-desktop each time it is built. Before
+          merging, check what can't be updated by itself:
 
           - [ ] The roadmap: which phase is done, which is in progress
           ${theme_line}
           - [ ] "Coming from …?" and the full comparison are still true, and their date is recent
           - [ ] The download instructions still match the release notes
+          - [ ] The release notes read well on the page (\`scripts/serve.sh\`, then /release-notes.html)
 
           After merging into \`proto\`, merge \`proto\` into \`main\` to publish.
           EOF

@@ -1,9 +1,14 @@
-"""Records a new release of the app in `src/release.json`.
+"""Records a new release of the app in `src/release.json`: the version and
+the date the download buttons and the home page show.
 
 The release workflow (`.github/workflows/app-release.yml`) runs it when
 `atelier-desktop` publishes a release; it can also be run by hand. The tag
 and the date come from outside the repository, so both are checked before
 anything is written.
+
+The release notes aren't stored here: the build reads them from
+`atelier-desktop` at each release's tag (`release_notes.gather_notes`,
+ADR 0050).
 
 Usage: python3 scripts/set-release.py v0.1.0 2026-12-14
 """
@@ -16,7 +21,8 @@ import re
 import sys
 from pathlib import Path
 
-RELEASE_FILE = Path(__file__).resolve().parent.parent / "src" / "release.json"
+SOURCE = Path(__file__).resolve().parent.parent / "src"
+RELEASE_FILE = SOURCE / "release.json"
 # The tags of `atelier-desktop`: v0.1.0, v0.1.0-rc.1, v0.0.1-alpha…
 TAG = re.compile(r"v\d+\.\d+\.\d+(-[0-9A-Za-z.]+)?")
 

@@ -9,6 +9,10 @@ name: Website
 on:
   push:
     branches: [main]
+  # A new release of the app: the release notes page reads its notes from
+  # atelier-desktop at build time, so the site is built again (ADR 0050).
+  repository_dispatch:
+    types: [app-released]
   workflow_dispatch:
 
 permissions:
@@ -44,6 +48,10 @@ jobs:
 
       - name: Build
         run: scripts/build.sh
+        env:
+          # Reads the releases of atelier-desktop without hitting the
+          # anonymous rate limit.
+          GITHUB_TOKEN: ${{ github.token }}
 
       - uses: actions/configure-pages@v5
 
