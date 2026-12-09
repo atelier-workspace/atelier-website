@@ -18,7 +18,8 @@ which adds the release's date under the title:
     ## Fixed
     ## Known issues
 
-Only these four sections, in this order. Inside the text, only `code`,
+Only these four sections, in this order. A section may be split into
+topics (`### Dates`): then every item is under a topic. Inside the text, only `code`,
 **bold** and [links](https://…). Anything else stops the build, so a
 mistake never reaches the site. `atelier-desktop/scripts/release-notes.py`
 checks the same format; a change of the format changes both.
@@ -41,6 +42,7 @@ DESKTOP_REPOSITORY = "https://github.com/Atelier-BrainHelper/atelier-desktop"
 TITLE = re.compile(r"# Atelier (\d+)\.(\d+)\.(\d+)")
 DATE_LINE = re.compile(r"Date: (\d{4}-\d{2}-\d{2})")
 SECTION_HEADING = re.compile(r"## (.+)")
+TOPIC_HEADING = re.compile(r"### (.+)")
 ITEM_START = re.compile(r"- (\S.*)")
 ITEM_CONTINUATION = re.compile(r"  (\S.*)")
 INLINE_CODE = re.compile(r"`([^`]+)`")
@@ -55,8 +57,10 @@ class Release:
     version: tuple[int, int, int]
     date: datetime.date
     intro: str = ""
-    # Section name -> its items, in the order of `SECTIONS`.
-    sections: dict[str, list[str]] = field(default_factory=dict)
+    # Section name -> its groups of items, in the order of `SECTIONS`. A
+    # group is its topic (`None` when the section has no topics) and its
+    # items.
+    sections: dict[str, list[tuple[str | None, list[str]]]] = field(default_factory=dict)
 
     @property
     def name(self) -> str:
@@ -85,6 +89,7 @@ def read_release(notes_file: Path) -> Release:
 
     intro_lines: list[str] = []
     current_items: list[str] | None = None
+    current_groups: list[tuple[str | None, list[str]]] | None = None
     for line_number, line in enumerate(lines[2:], start=3):
         if not line.strip():
             continue
@@ -96,17 +101,32 @@ def read_release(notes_file: Path) -> Release:
                 SECTIONS.index(seen) > SECTIONS.index(section) for seen in release.sections
             ):
                 fail(line_number, f"'{section}' is repeated or out of order ({', '.join(SECTIONS)})")
-            current_items = release.sections.setdefault(section, [])
-        elif current_items is None:
+            current_groups = release.sections.setdefault(section, [])
+            current_items = None
+        elif topic := TOPIC_HEADING.fullmatch(line):
+            if current_groups is None:
+                fail(line_number, "a topic ('### …') must be inside a section")
+            if any(name == topic.group(1) for name, _ in current_groups):
+                fail(line_number, f"topic '{topic.group(1)}' is repeated in its section")
+            if current_groups and current_groups[0][0] is None:
+                fail(line_number, "items before the first topic: put every item of a section under a topic")
+            current_items = []
+            current_groups.append((topic.group(1), current_items))
+        elif current_groups is None:
             intro_lines.append(line.strip())
         elif item := ITEM_START.fullmatch(line):
+            if current_items is None:
+                # Items straight under the section heading: a group
+                # with no topic. A topic coming later is refused above.
+                current_items = []
+                current_groups.append((None, current_items))
             current_items.append(item.group(1))
         elif (continuation := ITEM_CONTINUATION.fullmatch(line)) and current_items:
             current_items[-1] += " " + continuation.group(1)
         else:
             fail(line_number, "only items ('- …') may follow a section heading")
     release.intro = " ".join(intro_lines)
-    if not any(release.sections.values()):
+    if not any(items for groups in release.sections.values() for _, items in groups):
         fail(len(lines), "no item: a release says at least one thing")
     return release
 
@@ -155,11 +175,16 @@ def release_html(release: Release, older: Release | None, is_latest: bool) -> st
     ]
     if release.intro:
         parts.append(f'    <p class="lead">{inline_html(release.intro)}</p>')
-    for section, items in release.sections.items():
+    for section, groups in release.sections.items():
         css_class = section.lower().replace(" ", "-")
-        parts.append(f'    <section class="change {css_class}"><h3>{section}</h3><ul>')
-        parts += [f"      <li>{inline_html(item)}</li>" for item in items]
-        parts.append("    </ul></section>")
+        parts.append(f'    <section class="change {css_class}"><h3>{section}</h3>')
+        for topic, items in groups:
+            if topic:
+                parts.append(f"    <h4>{inline_html(topic)}</h4>")
+            parts.append("    <ul>")
+            parts += [f"      <li>{inline_html(item)}</li>" for item in items]
+            parts.append("    </ul>")
+        parts.append("    </section>")
     parts += ["  </div>", "</article>"]
     return "\n".join(parts) + "\n"
 
