@@ -1,9 +1,12 @@
 """Turns the release notes in `src/release-notes/` into the HTML of the
 release notes page (ADR 0050).
 
-Each file is the notes of one version, written in `atelier-desktop`
-(`release-notes/X.Y.Z.md`) and copied here by the "App release" workflow,
-which adds the release's date under the title:
+The notes of a version are written in `atelier-desktop`
+(`release-notes/X.Y.Z.md`) and read by the build straight from there, at
+the release's tag (`gather_notes`); the release's date is added under the
+title. A file of `src/release-notes/` with the same name wins, for
+versions that have no notes in `atelier-desktop`. Either way the page reads
+files in this shape:
 
     # Atelier 0.0.6
     Date: 2026-12-14
@@ -31,13 +34,24 @@ from __future__ import annotations
 
 import datetime
 import html
+import json
+import os
 import re
+import shutil
 import sys
+import urllib.error
+import urllib.request
 from dataclasses import dataclass, field
 from pathlib import Path
 
 SECTIONS = ["Added", "Improved", "Fixed", "Known issues"]
 DESKTOP_REPOSITORY = "https://github.com/Atelier-BrainHelper/atelier-desktop"
+RELEASES_URL = "https://api.github.com/repos/Atelier-BrainHelper/atelier-desktop/releases?per_page=100"
+NOTES_URL = "https://raw.githubusercontent.com/Atelier-BrainHelper/atelier-desktop/{tag}/release-notes/{version}.md"
+# Set to skip the network: the page then shows only `src/release-notes/`.
+OFFLINE_VARIABLE = "RELEASE_NOTES_OFFLINE"
+# The official releases: a plain number, no suffix (candidates are never published).
+OFFICIAL_TAG = re.compile(r"v(\d+\.\d+\.\d+)")
 
 TITLE = re.compile(r"# Atelier (\d+)\.(\d+)\.(\d+)")
 DATE_LINE = re.compile(r"Date: (\d{4}-\d{2}-\d{2})")
@@ -129,6 +143,57 @@ def read_release(notes_file: Path) -> Release:
     if not any(items for groups in release.sections.values() for _, items in groups):
         fail(len(lines), "no item: a release says at least one thing")
     return release
+
+
+def fetch(url: str) -> str | None:
+    """The text at `url`, or None when GitHub says it isn't there. Any
+    other failure stops the build: a page missing releases must never go
+    online unnoticed."""
+    request = urllib.request.Request(url, headers={"User-Agent": "atelier-website-build"})
+    token = os.environ.get("GITHUB_TOKEN")
+    if token and url.startswith("https://api.github.com/"):
+        request.add_header("Authorization", f"Bearer {token}")
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            return response.read().decode("utf-8")
+    except urllib.error.HTTPError as error:
+        if error.code == 404:
+            return None
+        sys.exit(f"error: {url}: {error}")
+    except OSError as error:
+        sys.exit(f"error: {url}: {error} (set {OFFLINE_VARIABLE}=1 to build without the network)")
+
+
+def gather_notes(local_folder: Path, destination: Path, get=fetch) -> None:
+    """Puts into `destination` the notes of every version the page shows:
+    the files of `local_folder`, then, for each official release of
+    `atelier-desktop` without a local file, its `release-notes/X.Y.Z.md` at
+    the release's tag, with the release's date under the title. A release
+    without notes there is left out. `get` reads an address (the network,
+    or a table in the tests)."""
+    destination.mkdir(parents=True, exist_ok=True)
+    for notes_file in local_folder.glob("*.md"):
+        shutil.copy(notes_file, destination / notes_file.name)
+    if os.environ.get(OFFLINE_VARIABLE):
+        print(f"{OFFLINE_VARIABLE} is set: only the notes of src/release-notes/ are shown", file=sys.stderr)
+        return
+    releases = json.loads(get(RELEASES_URL) or "[]")
+    for release in releases:
+        tag = release["tag_name"]
+        if release.get("draft") or release.get("prerelease") or not OFFICIAL_TAG.fullmatch(tag):
+            continue
+        version = tag.removeprefix("v")
+        if (destination / f"{version}.md").exists():
+            continue
+        text = get(NOTES_URL.format(tag=tag, version=version))
+        if text is None:
+            continue
+        lines = text.splitlines()
+        if not lines or lines[0] != f"# Atelier {version}":
+            sys.exit(f"error: the notes of {tag} must start with '# Atelier {version}'")
+        date = release["published_at"][:10]
+        stored = [lines[0], f"Date: {date}", *lines[1:]]
+        (destination / f"{version}.md").write_text("\n".join(stored) + "\n", encoding="utf-8")
 
 
 def inline_html(text: str) -> str:

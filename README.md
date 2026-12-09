@@ -32,23 +32,26 @@ that updates them, with a list of what to check by hand: the roadmap, the
 sketch of the app, the comparison. To record a release by hand:
 
 ```bash
-python3 scripts/set-release.py v0.1.0 2026-12-14 path/to/0.1.0.md
+python3 scripts/set-release.py v0.1.0 2026-12-14
 ```
 
-The workflow also stores the release's notes
-(`atelier-desktop/release-notes/X.Y.Z.md` at the release's tag) in
-`src/release-notes/`, with the date under their title. The build turns
-every file there into the release notes page, `release-notes.html`,
-newest first ([ADR 0050](../atelier-docs/adr/0050-release-notes.md)).
-Their format is described at the top of `scripts/release_notes.py`.
+The release notes page, `release-notes.html`, is built from
+`atelier-desktop/release-notes/X.Y.Z.md` read at each official release's
+tag, with the release's date under the title: nothing is copied into this
+repository ([ADR 0050](../atelier-docs/adr/0050-release-notes.md)). The
+website workflow builds the site again when the app is released. A file of
+`src/release-notes/` with the same name wins, for a version whose notes
+are not in `atelier-desktop`. Without the network, set
+`RELEASE_NOTES_OFFLINE=1` to build with these files only. Their format is
+described at the top of `scripts/release_notes.py`.
 
 ## Where to find what
 
 ```
 src/
   index.html             the page: its structure and its text
-  release-notes.html     the release notes page; its versions come from release-notes/
-  release-notes/         the notes of each release (X.Y.Z.md), added by the "App release" workflow
+  release-notes.html     the release notes page; its versions are read from atelier-desktop
+  release-notes/         notes written here for versions without notes in atelier-desktop (X.Y.Z.md)
   styles/site.css        the site: the app's palette (Blue), paper, sections
   styles/app-sketch.css  the window drawn in the first screen
   styles/coming-from.css "Coming from …?"

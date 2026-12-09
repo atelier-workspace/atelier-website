@@ -15,6 +15,10 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+# The checks never need the network: the release notes of atelier-desktop are
+# read by the real build only.
+export RELEASE_NOTES_OFFLINE=1
+
 assembled=$(mktemp -d)
 trap 'rm -rf "$assembled"' EXIT
 

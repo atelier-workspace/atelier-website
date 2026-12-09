@@ -11,8 +11,11 @@ What it does:
   `<!-- icons … -->` comment, keeping only the icons the page uses;
 - writes the latest release of the app (`src/release.json`) where the
   page says `{{release.tag}}` or `{{release.date}}`;
-- puts the versions of `src/release-notes/` where the page has its
-  `<!-- release notes … -->` comment (`scripts/release_notes.py`);
+- puts the release notes where the page has its
+  `<!-- release notes … -->` comment: read from `atelier-desktop` at each
+  release's tag, plus the files of `src/release-notes/`
+  (`scripts/release_notes.py`; needs the network, or set
+  `RELEASE_NOTES_OFFLINE=1`);
 - copies the other files the page needs (images, fonts, licences) as
   they are.
 
@@ -29,9 +32,10 @@ import json
 import re
 import shutil
 import sys
+import tempfile
 from pathlib import Path
 
-from release_notes import release_notes_html
+from release_notes import gather_notes, release_notes_html
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "src"
@@ -129,7 +133,11 @@ def assemble(page_name: str) -> str:
     page = STYLESHEET.sub(inline_stylesheet, page)
     page = SCRIPT.sub(inline_script, page)
     page = fill_release(page)
-    page = RELEASE_NOTES_SLOT.sub(lambda _: release_notes_html(SOURCE / "release-notes"), page, count=1)
+    if RELEASE_NOTES_SLOT.search(page):
+        with tempfile.TemporaryDirectory() as notes_folder:
+            gather_notes(SOURCE / "release-notes", Path(notes_folder))
+            notes = release_notes_html(Path(notes_folder))
+        page = RELEASE_NOTES_SLOT.sub(lambda _: notes, page, count=1)
     # The sprite is built last, so icons used by the scripts count too.
     return ICONS_SLOT.sub(lambda _: icon_sprite(page), page, count=1)
 
