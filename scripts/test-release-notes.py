@@ -158,7 +158,7 @@ def fake_github(files: dict[str, str | None]):
 
 def raw_notes_url(version: str) -> str:
     return (
-        "https://raw.githubusercontent.com/Atelier-BrainHelper/atelier-desktop/"
+        "https://raw.githubusercontent.com/atelier-workspace/atelier-desktop/"
         f"v{version}/release-notes/{version}.md"
     )
 
