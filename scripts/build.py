@@ -92,7 +92,7 @@ def icon_sprite(page: str) -> str:
 
 # Where GitHub serves a release's files. The download buttons point straight
 # at them, so a visitor gets the file, not the release's page.
-RELEASE_DOWNLOADS = "https://github.com/Atelier-BrainHelper/atelier-desktop/releases/download"
+RELEASE_DOWNLOADS = "https://github.com/atelier-workspace/atelier-desktop/releases/download"
 
 
 def release_fields() -> dict[str, str]:

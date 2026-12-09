@@ -45,9 +45,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 SECTIONS = ["Added", "Improved", "Fixed", "Known issues"]
-DESKTOP_REPOSITORY = "https://github.com/Atelier-BrainHelper/atelier-desktop"
-RELEASES_URL = "https://api.github.com/repos/Atelier-BrainHelper/atelier-desktop/releases?per_page=100"
-NOTES_URL = "https://raw.githubusercontent.com/Atelier-BrainHelper/atelier-desktop/{tag}/release-notes/{version}.md"
+DESKTOP_REPOSITORY = "https://github.com/atelier-workspace/atelier-desktop"
+RELEASES_URL = "https://api.github.com/repos/atelier-workspace/atelier-desktop/releases?per_page=100"
+NOTES_URL = "https://raw.githubusercontent.com/atelier-workspace/atelier-desktop/{tag}/release-notes/{version}.md"
 # Set to skip the network: the page then shows only `src/release-notes/`.
 OFFLINE_VARIABLE = "RELEASE_NOTES_OFFLINE"
 # The official releases: a plain number, no suffix (candidates are never published).
