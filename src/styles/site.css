@@ -413,7 +413,7 @@ nav .links svg {
 .track {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(7,minmax(0,1fr));
+  grid-template-columns: repeat(5,minmax(0,1fr));
   margin-top: 44px;
 }
 
@@ -424,7 +424,7 @@ nav .links svg {
   right: 0;
   top: 9px;
   height: 2px;
-  background: linear-gradient(90deg,var(--accent) 0 calc(100%*2.5/7),var(--stroke) calc(100%*2.5/7));
+  background: linear-gradient(90deg,var(--accent) 0 calc(100%*1.5/5),var(--stroke) calc(100%*1.5/5));
 }
 
 .ph {
@@ -460,7 +460,7 @@ nav .links svg {
   background: var(--accent);
 }
 
-.ph .n {
+.ph .stage {
   font-size: 13px;
   color: var(--text-muted);
 }
@@ -635,7 +635,7 @@ footer .sp {
     bottom: 0;
     width: 2px;
     height: auto;
-    background: linear-gradient(var(--accent) 0 36%,var(--stroke) 36%);
+    background: linear-gradient(var(--accent) 0 30%,var(--stroke) 30%);
   }
   .ph {
     display: grid;
