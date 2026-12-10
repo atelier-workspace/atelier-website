@@ -20,6 +20,14 @@ On each push to `main`, GitHub Actions checks the sources, builds `dist/`
 and publishes it (`.github/workflows/pages.yml`). Work happens on `proto`,
 like in the other repositories.
 
+## The site's address
+
+The favicon, link previews, canonical addresses and `src/sitemap.xml` are
+for search engines and shared links. They hold the full address,
+`https://atelier-workspace.github.io/atelier-website/`: if the site moves to its own
+domain, change it in `src/index.html`, `src/release-notes.html` and
+`src/sitemap.xml`.
+
 ## When the app is released
 
 The version and the date the site shows are in `src/release.json`; the
