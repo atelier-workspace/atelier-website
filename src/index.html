@@ -132,7 +132,7 @@ fn main() {
     <div><svg class="lucide" aria-hidden="true"><use href="#i-database"/></svg><h3>Databases</h3><p>Tables, boards and galleries with properties, sorts and filters, inside any page.</p></div>
     <div><svg class="lucide" aria-hidden="true"><use href="#i-presentation"/></svg><h3>Whiteboards</h3><p>Lay cards out on an open canvas, then collapse a group back into a page.</p></div>
     <div><svg class="lucide" aria-hidden="true"><use href="#i-keyboard"/></svg><h3>Keyboard first</h3><p>Every button shows its shortcut. Search anything with <kbd class="mod">⌘</kbd> <kbd>K</kbd>.</p></div>
-    <div><svg class="lucide" aria-hidden="true"><use href="#i-folder-input"/></svg><h3>Bring your pages</h3><p>Import a Notion export, pages and databases included.</p></div>
+    <div><svg class="lucide" aria-hidden="true"><use href="#i-folder-input"/></svg><h3>Bring your pages</h3><p>Import a Notion export or an Obsidian vault, pages, links and databases included.</p></div>
   </div>
 </section>
 
@@ -142,13 +142,11 @@ fn main() {
     <p class="lead">Built part-time by one designer and an AI pair programmer, at a deliberately slow pace. There are no dates, only an order.</p>
   </div>
   <div class="track">
-    <div class="ph done"><div class="dot"></div><span class="n">Phase 0</span><h3>Prototypes</h3><p>The text engine, the GPU interface, encryption.</p><p class="st">Done</p></div>
-    <div class="ph done"><div class="dot"></div><span class="n">Phase 1</span><h3>Block editor</h3><p>Pages, blocks, the slash menu, search.</p><p class="st">Done</p></div>
-    <div class="ph done"><div class="dot"></div><span class="n">Phase 2</span><h3>Databases</h3><p>Views, sorts, filters, board and gallery.</p><p class="st">Done</p></div>
-    <div class="ph now"><div class="dot"></div><span class="n">Phase 3</span><h3>Everyday alpha</h3><p>Favourites, reminders and tasks, a signed release.</p><p class="st">In progress</p></div>
-    <div class="ph"><div class="dot"></div><span class="n">Phase 4</span><h3>Sync</h3><p>Encrypted, peer to peer or through your own server.</p><p class="st">Next</p></div>
-    <div class="ph"><div class="dot"></div><span class="n">Phase 5</span><h3>Public beta</h3><p>The big extras, polish, and a wider audience.</p><p class="st">Later</p></div>
-    <div class="ph"><div class="dot"></div><span class="n">Phase 6</span><h3>Version 2</h3><p>Mobile companion, stylus, per-page AI.</p><p class="st">Later</p></div>
+    <div class="ph done"><div class="dot"></div><span class="stage">So far</span><h3>The foundations</h3><p>Pages and blocks, databases, reminders, tabs, imports, encryption and backups.</p><p class="st">Done</p></div>
+    <div class="ph now"><div class="dot"></div><span class="stage">Version 0</span><h3>Everyday app</h3><p>Favourite pages, whiteboard basics, a simple table block, then the first stable release.</p><p class="st">In progress</p></div>
+    <div class="ph"><div class="dot"></div><span class="stage">Version 1</span><h3>Finished and synced</h3><p>A signed Mac app, encrypted sync between your devices, full whiteboards, page history.</p><p class="st">Next</p></div>
+    <div class="ph"><div class="dot"></div><span class="stage">Version 2</span><h3>The iPad</h3><p>Atelier on the iPad, synced with your computer, with a stylus on whiteboards.</p><p class="st">Later</p></div>
+    <div class="ph"><div class="dot"></div><span class="stage">After</span><h3>Not scheduled</h3><p>Windows, tags, a spell checker, calendar sync, a phone app, per-page AI.</p><p class="st">Someday</p></div>
   </div>
 </section>
 
@@ -176,8 +174,8 @@ fn main() {
       <tr><th>End-to-end encrypted</th><td class="us"><span class="y">Yes</span></td><td><span class="n">No</span></td><td><span class="p">With paid sync</span></td><td><span class="n">No</span></td><td><span class="y">Yes</span></td></tr>
       <tr><th>Databases</th><td class="us"><span class="y">Table, board, gallery</span></td><td><span class="y">The most complete</span></td><td><span class="p">Bases, simpler</span></td><td><span class="y">Grid, board, calendar</span></td><td><span class="y">Sets, collections</span></td></tr>
       <tr><th>Whiteboard</th><td class="us"><span class="p">Early</span></td><td><span class="n">No</span></td><td><span class="y">Canvas</span></td><td><span class="n">No</span></td><td><span class="n">No</span></td></tr>
-      <tr><th>Sync between devices</th><td class="us"><span class="n">Coming in phase 4</span></td><td><span class="y">Yes</span></td><td><span class="y">Paid, or your own</span></td><td><span class="y">Yes</span></td><td><span class="y">Yes</span></td></tr>
-      <tr><th>Mobile app</th><td class="us"><span class="n">Version 2</span></td><td><span class="y">Yes</span></td><td><span class="y">Yes</span></td><td><span class="y">Yes</span></td><td><span class="y">Yes</span></td></tr>
+      <tr><th>Sync between devices</th><td class="us"><span class="n">Coming in version 1</span></td><td><span class="y">Yes</span></td><td><span class="y">Paid, or your own</span></td><td><span class="y">Yes</span></td><td><span class="y">Yes</span></td></tr>
+      <tr><th>Mobile app</th><td class="us"><span class="n">iPad in version 2</span></td><td><span class="y">Yes</span></td><td><span class="y">Yes</span></td><td><span class="y">Yes</span></td><td><span class="y">Yes</span></td></tr>
       <tr><th>Real-time collaboration</th><td class="us"><span class="n">Not planned</span></td><td><span class="y">Yes</span></td><td><span class="n">No</span></td><td><span class="y">Yes</span></td><td><span class="p">Shared spaces</span></td></tr>
     </tbody>
   </table>
@@ -203,7 +201,7 @@ fn main() {
       <a class="btn" id="dl-linux" href="{{release.linux}}"><svg class="lucide" aria-hidden="true"><use href="#i-download"/></svg>Download AppImage</a>
     </div>
   </div>
-  <p class="fine">Windows isn't supported for now. Workspaces from this alpha may not open in later alphas, so export anything you care about.</p>
+  <p class="fine">Windows isn't supported for now. Each new version upgrades your workspace when it opens it, but keep your own backups while Atelier is in alpha.</p>
 </section>
 
 <footer class="band">
