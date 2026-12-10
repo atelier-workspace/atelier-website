@@ -53,6 +53,8 @@ RELEASE_FIELD = re.compile(r"\{\{release\.([a-z]+)\}\}")
 ASSETS = {
     "icon.png": "icon.png",
     "grain.png": "grain.png",
+    # The list of pages search engines read.
+    "sitemap.xml": "sitemap.xml",
     "fonts": "fonts",
     "icons/LICENSE": "licences/lucide.txt",
 }
