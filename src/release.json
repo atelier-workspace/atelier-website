@@ -1,8 +1,8 @@
 {
-  "tag": "v0.0.7",
+  "tag": "v0.0.8",
   "date": "2026-12-11",
   "sha256": {
-    "macos": "d7136b5eaed3d04336ad7e3c629665cc4bca885cbeded77c4060eb12efab525e",
-    "linux": "bb6c998c43d4d94fd5f058ef4d5dba7a3a21db9303d36ef0dfac5bbc201a4ac3"
+    "macos": "25957bec99014ddaa9e47eedcae5dc050b57d907e1d779328e9b0dce41953904",
+    "linux": "0da652774e39f37b2476051929edbc1a6455815a4bfe7586f8c7e90cc6cbedb7"
   }
 }
