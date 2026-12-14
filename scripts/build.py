@@ -11,6 +11,8 @@ What it does:
   `<!-- icons … -->` comment, keeping only the icons the page uses;
 - writes the latest release of the app (`src/release.json`) where the
   page says `{{release.tag}}` or `{{release.date}}`;
+- writes the install script, `src/install.sh`, with the same release's
+  addresses and checksums;
 - puts the release notes where the page has its
   `<!-- release notes … -->` comment: read from `atelier-desktop` at each
   release's tag, plus the files of `src/release-notes/`
@@ -47,7 +49,12 @@ RELEASE_NOTES_SLOT = re.compile(r"<!-- release notes\b.*?-->\n?")
 # The pages of the site, each built on its own.
 PAGES = ["index.html", "release-notes.html"]
 USED_ICON = re.compile(r'href="#i-([a-z0-9-]+)"')
-RELEASE_FIELD = re.compile(r"\{\{release\.([a-z]+)\}\}")
+RELEASE_FIELD = re.compile(r"\{\{release\.([a-z0-9_]+)\}\}")
+# The script `curl … | sh` runs, filled with the release like the pages.
+INSTALL_SCRIPT = "install.sh"
+# What a value written into the install script may look like.
+SHA256 = re.compile(r"[0-9a-f]{64}")
+RELEASE_TAG = re.compile(r"v\d+\.\d+\.\d+(-[0-9A-Za-z.]+)?")
 # Files the page uses, copied as they are: path in src/ -> path in the site.
 # The licences of the icons and the font travel with them.
 ASSETS = {
@@ -98,32 +105,48 @@ RELEASE_DOWNLOADS = "https://github.com/atelier-workspace/atelier-desktop/releas
 
 
 def release_fields() -> dict[str, str]:
-    """The latest release of the app, as the page shows it: its tag
-    (`v0.1.0`), its date in British English ("2 December 2026"), and the
-    address of its macOS and Linux files. The files are named by
-    `atelier-desktop/scripts/bundle-macos.sh` and `bundle-linux.sh`
-    (`Atelier-0.1.0-macos-arm64.dmg`); if they change, change them here.
+    """The latest release of the app, as the site shows it: its tag
+    (`v0.1.0`) and version (`0.1.0`), its date in British English
+    ("2 December 2026"), the address of its macOS and Linux files, and the
+    checksums the install script compares its download with. The files are
+    named by `atelier-desktop/scripts/bundle-macos.sh`, `bundle-linux.sh`
+    and the release workflow (`Atelier-0.1.0-macos-arm64.dmg`); if they
+    change, change them here and in `scripts/set-release.py`.
     `src/release.json` is updated by the release workflow (ADR 0040)."""
     release = json.loads((SOURCE / "release.json").read_text(encoding="utf-8"))
     tag = release["tag"]
+    checksums = release["sha256"]
+    # The install script quotes these values: nothing unexpected gets in.
+    if not RELEASE_TAG.fullmatch(tag):
+        sys.exit(f"error: release.json: '{tag}' isn't a release tag")
+    for system in ("macos", "linux"):
+        if not SHA256.fullmatch(checksums.get(system, "")):
+            sys.exit(f"error: release.json: no SHA-256 for {system} (run scripts/set-release.py)")
     version = tag.removeprefix("v")
     day = datetime.date.fromisoformat(release["date"])
+    files = f"{RELEASE_DOWNLOADS}/{tag}/Atelier-{version}"
     return {
         "tag": tag,
+        "version": version,
         "date": f"{day.day} {day:%B %Y}",
-        "macos": f"{RELEASE_DOWNLOADS}/{tag}/Atelier-{version}-macos-arm64.dmg",
-        "linux": f"{RELEASE_DOWNLOADS}/{tag}/Atelier-{version}-linux-x86_64.AppImage",
+        "macos": f"{files}-macos-arm64.dmg",
+        # What the install script unpacks: the app's updater uses it too.
+        "macos_zip": f"{files}-macos-aarch64.zip",
+        "macos_sha256": checksums["macos"],
+        "linux": f"{files}-linux-x86_64.AppImage",
+        "linux_sha256": checksums["linux"],
     }
 
 
-def fill_release(page: str) -> str:
-    """Replaces every `{{release.…}}` in the page; an unknown field stops
-    the build rather than reach the site."""
-    fields = release_fields()
+def fill_release(page: str, fields: dict[str, str] | None = None) -> str:
+    """Replaces every `{{release.…}}` in the text; an unknown field stops
+    the build rather than reach the site. The tests pass their own
+    `fields`."""
+    fields = fields or release_fields()
 
     def field_value(match: re.Match[str]) -> str:
         if match.group(1) not in fields:
-            sys.exit(f"error: the page uses {match.group(0)}, but release.json gives only {sorted(fields)}")
+            sys.exit(f"error: the site uses {match.group(0)}, but release.json gives only {sorted(fields)}")
         return fields[match.group(1)]
 
     return RELEASE_FIELD.sub(field_value, page)
@@ -152,6 +175,8 @@ def main() -> None:
 
     for page_name in PAGES:
         (output / page_name).write_text(assemble(page_name), encoding="utf-8")
+    script = (SOURCE / INSTALL_SCRIPT).read_text(encoding="utf-8")
+    (output / INSTALL_SCRIPT).write_text(fill_release(script), encoding="utf-8")
 
     for source_path, site_path in ASSETS.items():
         source, destination = SOURCE / source_path, output / site_path
