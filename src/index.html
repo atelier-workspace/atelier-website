@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atelier: the private second brain</title>
-<meta name="description" content="Your private second brain: a free, native app for notes, pages, databases and whiteboards that works fully offline and encrypts everything on your device.">
+<title>Atelier: a second brain for minds that never stop</title>
+<meta name="description" content="Write pages, track anything in tables and spread your ideas out on whiteboards, in one fast, free app. It works offline, needs no account and encrypts everything on your computer.">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="canonical" href="https://atelier-workspace.github.io/atelier-website/">
@@ -12,8 +12,8 @@
 <meta name="google-site-verification" content="XnmbKSN9yGERK6tI0hP77eUnBLfU2g8fEShuusRek-g">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Atelier">
-<meta property="og:title" content="Atelier: the private second brain">
-<meta property="og:description" content="Your private second brain: a free, native app for notes, pages, databases and whiteboards that works fully offline and encrypts everything on your device.">
+<meta property="og:title" content="Atelier: a second brain for minds that never stop">
+<meta property="og:description" content="Write pages, track anything in tables and spread your ideas out on whiteboards, in one fast, free app. It works offline, needs no account and encrypts everything on your computer.">
 <meta property="og:url" content="https://atelier-workspace.github.io/atelier-website/">
 <meta property="og:image" content="https://atelier-workspace.github.io/atelier-website/icon.png">
 <meta name="twitter:card" content="summary">
@@ -28,8 +28,9 @@
 <!-- icons: scripts/build.py puts the SVG sprite of src/icons/ here -->
 <nav class="paper"><div class="in">
   <a class="brand" href="#top"><img src="icon.png" alt="">Atelier</a>
-  <div class="links"><a href="#features">Features</a><a href="#roadmap">Roadmap</a><a href="#compare">Compare</a><a href="release-notes.html">Release notes</a><a href="https://github.com/atelier-workspace"><svg class="lucide" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a></div>
+  <div class="links"><a href="#features">Features</a><a href="#why">Why Atelier</a><a href="#compare">Compare</a><a href="#roadmap">Roadmap</a><a href="#faq">FAQ</a><a href="release-notes.html">Release notes</a></div>
   <span class="sp"></span>
+  <a class="btn gh" aria-label="Atelier on GitHub" href="https://github.com/atelier-workspace/atelier-desktop"><svg class="lucide" aria-hidden="true"><use href="#i-github"/></svg><span class="name">GitHub</span><span class="stars"><span aria-hidden="true">★</span><span id="star-count"></span></span></a>
   <a class="btn pri" id="dl-nav" href="#download">Download</a>
 </div></nav>
 
@@ -37,15 +38,15 @@
 <section class="band hero" style="border-top:0">
   <div class="top">
     <div style="display:grid;gap:20px">
-      <h1>Pages and databases that live on your computer</h1>
-      <p class="lead">Atelier is a free, native app for notes, pages, databases and whiteboards. It works fully offline, needs no account, and encrypts everything on your device.</p>
+      <h1><span class="big-name">Atelier<span class="unseen">:</span></span> A second brain for minds that never stop</h1>
+      <p class="lead">Ideas, projects, plans, everything you must not forget: get it out of your head and into one fast app. Write pages, track anything in tables, spread it all out on a whiteboard. Atelier is free, and what you write stays on your computer.</p>
     </div>
     <div class="cta">
       <div class="row">
         <a class="btn pri" id="dl-main" href="#download">Download</a>
         <a class="btn" href="https://github.com/atelier-workspace">View source</a>
       </div>
-      <p class="note">Early alpha for macOS and Linux. Expect rough edges, and keep your own backups.</p>
+      <p class="note">For Mac and Linux. Atelier is young (an early alpha): expect rough edges, and keep your own backups.</p>
     </div>
   </div>
 
@@ -56,7 +57,7 @@
         <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="gtk" aria-hidden="true"><span><svg class="lucide"><use href="#i-x"/></svg></span><span><svg class="lucide"><use href="#i-square"/></svg></span><span><svg class="lucide"><use href="#i-minus"/></svg></span></span>
         <span class="search"><svg class="lucide"><use href="#i-search"/></svg>Search</span>
-        <b>Private</b>
+        <b>Documents</b>
         <button type="button" class="doc" data-doc="welcome" aria-current="true"><span class="ic">👋</span>Welcome to Atelier</button>
         <button type="button" class="doc" data-doc="reading"><span class="ic">📚</span>Reading list</button>
         <button type="button" class="doc" data-doc="garden"><span class="ic">🌱</span>Garden ideas</button>
@@ -121,39 +122,57 @@ fn main() {
 
 <section class="band" id="features">
   <div class="sec-head">
-    <h2>Built to be quick, private and yours</h2>
-    <p class="lead">Atelier is written in Rust and drawn by the GPU, like a game. No web page in disguise, no server to trust, nothing lost.</p>
+    <h2>However your brain works today</h2>
+    <p class="lead">A novel, a job search, three side projects and the shopping. Atelier doesn't hand you a method: write, sort, sketch or jump between all of them.</p>
   </div>
-  <div class="grid">
-    <div><svg class="lucide" aria-hidden="true"><use href="#i-zap"/></svg><h3>Native and fast</h3><p>Opens instantly and stays light on memory. A slow interaction is treated as a bug.</p></div>
-    <div><svg class="lucide" aria-hidden="true"><use href="#i-hard-drive"/></svg><h3>Local-first</h3><p>The whole app works without an account or an internet connection. Your workspace is a folder on your disk.</p></div>
-    <div><svg class="lucide" aria-hidden="true"><use href="#i-lock"/></svg><h3>Encrypted</h3><p>Everything is encrypted on your device. The key stays in your system's keychain.</p></div>
-    <div><svg class="lucide" aria-hidden="true"><use href="#i-history"/></svg><h3>Nothing gets lost</h3><p>Autosave, automatic backups, exports, and a Bin for anything you delete.</p></div>
-    <div><svg class="lucide" aria-hidden="true"><use href="#i-database"/></svg><h3>Databases</h3><p>Tables, boards and galleries with properties, sorts and filters, inside any page.</p></div>
-    <div><svg class="lucide" aria-hidden="true"><use href="#i-presentation"/></svg><h3>Whiteboards</h3><p>Lay cards out on an open canvas, then collapse a group back into a page.</p></div>
-    <div><svg class="lucide" aria-hidden="true"><use href="#i-keyboard"/></svg><h3>Keyboard first</h3><p>Every button shows its shortcut. Search anything with <kbd class="mod">⌘</kbd> <kbd>K</kbd>.</p></div>
-    <div><svg class="lucide" aria-hidden="true"><use href="#i-folder-input"/></svg><h3>Bring your pages</h3><p>Import a Notion export or an Obsidian vault, pages, links and databases included.</p></div>
+  <div class="ways">
+    <div>
+      <div class="pic" aria-hidden="true"><div class="slip wide"><b>Chapter 3</b><i></i><i></i><i class="short"></i><span class="tick on">Call the museum</span><span class="tick">Rewrite the ending</span></div></div>
+      <h3>Write it down</h3><p>Pages for notes, drafts, recipes or a whole book. Add images, checklists and code as you go, and put pages inside pages.</p>
+    </div>
+    <div>
+      <div class="pic lanes" aria-hidden="true"><div><span class="tag t2">To do</span><em>Find a flat</em><em>Book the train</em></div><div><span class="tag t1">Doing</span><em>Portfolio</em></div><div><span class="tag t3">Done</span><em>Tax return</em><em>New bike</em></div></div>
+      <h3>Keep track</h3><p>Books, projects, spending, job applications: put anything in a table, then see it as columns to drag through or a wall of pictures.</p>
+    </div>
+    <div>
+      <div class="pic dots" aria-hidden="true"><em style="left:7%;top:16%">🎬 Short film</em><em style="left:52%;top:10%">💡 Opening scene</em><em style="left:26%;top:44%">🎵 Soundtrack</em><em style="left:56%;top:68%">📍 Places</em><em style="left:6%;top:74%">👥 Cast</em></div>
+      <h3>Brainstorm</h3><p>Throw ideas on a whiteboard, push them around, see the whole picture. Every card opens as a full page. Drawing and arrows are on their way.</p>
+    </div>
+    <div>
+      <div class="pic" aria-hidden="true"><div class="slip wide"><span class="line">Same mood as <mark>🎵 Soundtrack</mark></span><i></i><small>Mentioned in</small><span class="line">🎬 Short film</span><span class="line">📓 Monday notes</span></div></div>
+      <h3>Connect the dots</h3><p>Type <kbd>@</kbd> to link one page to another. Each page also lists the pages that mention it, so old ideas come back to you.</p>
+    </div>
+    <div>
+      <div class="pic" aria-hidden="true"><div class="slip wide find"><span class="line q"><svg class="lucide"><use href="#i-search"/></svg>train</span><span class="line hit">🚆 Book the train</span><span class="line">🗺️ Weekend in Lyon</span><span class="line">📓 Monday notes</span></div></div>
+      <h3>Find it again</h3><p>Press <kbd class="mod">⌘</kbd> <kbd>K</kbd> and type a word you remember. Atelier looks through every title and everything you wrote.</p>
+    </div>
+    <div>
+      <div class="pic" aria-hidden="true"><div class="slip ring"><svg class="lucide"><use href="#i-calendar"/></svg><span><b>Send the script to Nour</b><small>Today, 14:00</small></span></div></div>
+      <h3>Let it go until later</h3><p>Put a date and a reminder on any line, and think about something else. Reminders ring on Mac; Linux comes next.</p>
+    </div>
   </div>
 </section>
 
-<section class="band" id="roadmap">
+<section class="band" id="why">
   <div class="sec-head">
-    <h2>Where Atelier is going</h2>
-    <p class="lead">Built part-time by one designer and an AI pair programmer, at a deliberately slow pace. There are no dates, only an order.</p>
+    <h2>Why Atelier</h2>
+    <p class="lead">Many apps like this are websites in a window, with your notes on someone else's computer. Atelier is made the other way round.</p>
   </div>
-  <div class="track">
-    <div class="ph done"><div class="dot"></div><span class="stage">So far</span><h3>The foundations</h3><p>Pages and blocks, databases, reminders, tabs, imports, encryption and backups.</p><p class="st">Done</p></div>
-    <div class="ph now"><div class="dot"></div><span class="stage">Version 0</span><h3>Everyday app</h3><p>Favourite pages, whiteboard basics, a simple table block, then the first stable release.</p><p class="st">In progress</p></div>
-    <div class="ph"><div class="dot"></div><span class="stage">Version 1</span><h3>Finished and synced</h3><p>A signed Mac app, encrypted sync between your devices, several workspaces, full whiteboards, page history.</p><p class="st">Next</p></div>
-    <div class="ph"><div class="dot"></div><span class="stage">Version 2</span><h3>The iPad</h3><p>Atelier on the iPad, synced with your computer, with a stylus on whiteboards.</p><p class="st">Later</p></div>
-    <div class="ph"><div class="dot"></div><span class="stage">After</span><h3>Not scheduled</h3><p>Windows, tags, a spell checker, calendar sync, a phone app, per-page AI.</p><p class="st">Someday</p></div>
+  <div class="grid">
+    <div><svg class="lucide" aria-hidden="true"><use href="#i-zap"/></svg><h3>Light and fast</h3><p>25 MB to download, open in under half a second, even with 2,000 pages. It keeps up when you think fast.</p></div>
+    <div><svg class="lucide" aria-hidden="true"><use href="#i-presentation"/></svg><h3>Whiteboards included</h3><p>Pages, tables and whiteboards live in the same app, so an idea never has to change tools. Whiteboards are still simple, and growing.</p></div>
+    <div><svg class="lucide" aria-hidden="true"><use href="#i-lock"/></svg><h3>Private</h3><p>No account and no tracking. Everything is encrypted on your computer, and only you have the key.</p></div>
+    <div><svg class="lucide" aria-hidden="true"><use href="#i-house"/></svg><h3>Yours to keep</h3><p>Free, open source and complete without the internet. Take everything out whenever you like, in formats other apps can read.</p></div>
+    <div><svg class="lucide" aria-hidden="true"><use href="#i-history"/></svg><h3>Nothing gets lost</h3><p>Saved as you type and backed up every day. What you delete waits in the Bin until you empty it.</p></div>
+    <div><svg class="lucide" aria-hidden="true"><use href="#i-shapes"/></svg><h3>Finished with care</h3><p>Light and dark, colours that follow your system, shortcuts for what you do all day. Small details get real time here.</p></div>
   </div>
+  <p class="fine">Measured with Atelier 0.0.8 on a Mac with an M4 chip. A page of 10,000 blocks uses about 150 MB of memory.</p>
 </section>
 
 <section class="band" id="compare">
   <div class="sec-head">
     <h2>Coming from <span class="name-q"><span class="app-name" id="from-name" aria-live="polite">Notion</span>?</span><span class="measure" id="name-measure" aria-hidden="true"></span></h2>
-    <p class="lead">Atelier is the only one that is free, native, encrypted and local-first, with real databases. It is also the youngest, and it shows.</p>
+    <p class="lead">Atelier is the only one of these that is free, encrypted, made to live on your computer, and not a web page inside. It is also the youngest, and it shows.</p>
   </div>
   <div class="pick" role="tablist" aria-label="The app you use today" id="pick"></div>
   <div class="from" id="from" role="tabpanel">
@@ -164,40 +183,85 @@ fn main() {
   <div class="move layers" id="from-move"></div>
   <button type="button" class="btn all" id="all-toggle" aria-expanded="false" aria-controls="all">Compare all apps<svg class="lucide"><use href="#i-chevron-down"/></svg></button>
   <div id="all" hidden>
+  <p class="key"><span class="y">Yes</span><span class="p">Partly: limited, paid or still early</span><span class="n">No, or not yet</span></p>
   <div class="scroll">
   <table class="cmp">
     <thead><tr><th></th><th class="us">Atelier<small>Rust, GPU</small></th><th>Notion<small>Web, Electron</small></th><th>Obsidian<small>Electron</small></th><th>AppFlowy<small>Flutter, Rust</small></th><th>Anytype<small>Electron</small></th></tr></thead>
     <tbody>
-      <tr><th>Open source</th><td class="us"><span class="y">Yes</span></td><td><span class="n">No</span></td><td><span class="n">No</span></td><td><span class="y">AGPL</span></td><td><span class="p">Source available</span></td></tr>
-      <tr><th>Native app, no web view</th><td class="us"><span class="y">Yes</span></td><td><span class="n">No</span></td><td><span class="n">No</span></td><td><span class="y">Yes</span></td><td><span class="n">No</span></td></tr>
+      <tr class="group"><th colspan="6" scope="colgroup">Price and ownership</th></tr>
+      <tr><th>Price</th><td class="us"><span class="y">Free</span></td><td><span class="p">Free, then from €9.50 a month</span></td><td><span class="y">Free, sync $4 a month</span></td><td><span class="p">Free, then $12 a month</span></td><td><span class="p">Free, then from $4 a month</span></td></tr>
+      <tr><th>Open source</th><td class="us"><span class="y">Yes</span></td><td><span class="n">No</span></td><td><span class="n">No</span></td><td><span class="y">Yes</span></td><td><span class="p">Source available</span></td></tr>
       <tr><th>Works with no account</th><td class="us"><span class="y">Yes</span></td><td><span class="n">No</span></td><td><span class="y">Yes</span></td><td><span class="y">Yes</span></td><td><span class="y">Yes</span></td></tr>
+      <tr class="group"><th colspan="6" scope="colgroup">Speed and privacy</th></tr>
+      <tr><th>Its own app, not a web page inside</th><td class="us"><span class="y">Yes</span></td><td><span class="n">No</span></td><td><span class="n">No</span></td><td><span class="y">Yes</span></td><td><span class="n">No</span></td></tr>
+      <tr><th>Works offline</th><td class="us"><span class="y">Always</span></td><td><span class="p">Pages you download first</span></td><td><span class="y">Always</span></td><td><span class="y">Yes</span></td><td><span class="y">Yes</span></td></tr>
       <tr><th>End-to-end encrypted</th><td class="us"><span class="y">Yes</span></td><td><span class="n">No</span></td><td><span class="p">With paid sync</span></td><td><span class="n">No</span></td><td><span class="y">Yes</span></td></tr>
-      <tr><th>Databases</th><td class="us"><span class="y">Table, board, gallery</span></td><td><span class="y">The most complete</span></td><td><span class="p">Bases, simpler</span></td><td><span class="y">Grid, board, calendar</span></td><td><span class="y">Sets, collections</span></td></tr>
+      <tr class="group"><th colspan="6" scope="colgroup">Writing and organising</th></tr>
+      <tr><th>Pages made of blocks</th><td class="us"><span class="y">Yes</span></td><td><span class="y">Yes</span></td><td><span class="p">Text files</span></td><td><span class="y">Yes</span></td><td><span class="y">Yes</span></td></tr>
+      <tr><th>Ways to see a table</th><td class="us"><span class="y">Table, board, gallery</span></td><td><span class="y">The most: calendar, timeline, charts…</span></td><td><span class="y">Table, board, cards, list, map</span></td><td><span class="y">Table, board, gallery, calendar, timeline…</span></td><td><span class="y">Table, board, gallery, list, calendar</span></td></tr>
       <tr><th>Whiteboard</th><td class="us"><span class="p">Early</span></td><td><span class="n">No</span></td><td><span class="y">Canvas</span></td><td><span class="n">No</span></td><td><span class="n">No</span></td></tr>
-      <tr><th>Sync between devices</th><td class="us"><span class="n">Coming in version 1</span></td><td><span class="y">Yes</span></td><td><span class="y">Paid, or your own</span></td><td><span class="y">Yes</span></td><td><span class="y">Yes</span></td></tr>
-      <tr><th>Mobile app</th><td class="us"><span class="n">iPad in version 2</span></td><td><span class="y">Yes</span></td><td><span class="y">Yes</span></td><td><span class="y">Yes</span></td><td><span class="y">Yes</span></td></tr>
-      <tr><th>Real-time collaboration</th><td class="us"><span class="n">Not planned</span></td><td><span class="y">Yes</span></td><td><span class="n">No</span></td><td><span class="y">Yes</span></td><td><span class="p">Shared spaces</span></td></tr>
+      <tr><th>AI</th><td class="us"><span class="n">In version 2</span></td><td><span class="p">Trial, then paid</span></td><td><span class="p">With plugins</span></td><td><span class="p">Trial, then paid</span></td><td><span class="p">Through other tools</span></td></tr>
+      <tr><th>Earlier versions of a page</th><td class="us"><span class="p">Daily backups</span></td><td><span class="p">7 days free, then 30 or more</span></td><td><span class="y">Yes</span></td><td><span class="p">7 days free, then 90</span></td><td><span class="y">Yes</span></td></tr>
+      <tr><th>Plugins and connections</th><td class="us"><span class="n">No</span></td><td><span class="y">Many</span></td><td><span class="y">Thousands</span></td><td><span class="p">A few</span></td><td><span class="p">A few</span></td></tr>
+      <tr class="group"><th colspan="6" scope="colgroup">Everywhere, with others</th></tr>
+      <tr><th>Computers</th><td class="us"><span class="p">Mac, Linux</span></td><td><span class="p">Mac, Windows, web</span></td><td><span class="y">Mac, Windows, Linux</span></td><td><span class="y">Mac, Windows, Linux, web</span></td><td><span class="y">Mac, Windows, Linux</span></td></tr>
+      <tr><th>Phone and tablet</th><td class="us"><span class="n">iPad in version 2</span></td><td><span class="y">Yes</span></td><td><span class="y">Yes</span></td><td><span class="y">Yes</span></td><td><span class="y">Yes</span></td></tr>
+      <tr><th>Sync between devices</th><td class="us"><span class="n">Coming in version 1</span></td><td><span class="y">Yes</span></td><td><span class="p">Paid, or your own</span></td><td><span class="y">Yes</span></td><td><span class="y">Yes</span></td></tr>
+      <tr><th>Writing together</th><td class="us"><span class="n">Not planned</span></td><td><span class="y">Yes</span></td><td><span class="p">Shared vaults, paid</span></td><td><span class="y">Yes</span></td><td><span class="p">Shared spaces</span></td></tr>
+      <tr><th>Publishing to the web</th><td class="us"><span class="p">Export as web pages</span></td><td><span class="y">Yes</span></td><td><span class="p">$8 a month</span></td><td><span class="y">Yes</span></td><td><span class="y">Yes</span></td></tr>
     </tbody>
   </table>
   </div>
   </div>
-  <p class="fine">From each app's public information as of December 2026. Spotted a mistake? Open an issue on GitHub. All names belong to their owners.</p>
+  <p class="fine">From each app's public information as of December 2026. Prices are per person, paid by the year. Spotted a mistake? Open an issue on GitHub. All names belong to their owners.</p>
+</section>
+
+<section class="band" id="roadmap">
+  <div class="sec-head">
+    <h2>Where Atelier is going</h2>
+    <p class="lead">Atelier is built part-time, at a deliberately slow pace. There are no dates, only an order.</p>
+  </div>
+  <div class="track">
+    <div class="ph done"><div class="dot"></div><span class="stage">So far</span><h3>The foundations</h3><p>Pages, tables, reminders, tabs, favourites, imports, encryption and backups.</p><p class="st">Done</p></div>
+    <div class="ph now"><div class="dot"></div><span class="stage">Version 0</span><h3>Everyday app</h3><p>Text, pictures and arrows on whiteboards, simple tables in pages, then the first stable release.</p><p class="st">In progress</p></div>
+    <div class="ph"><div class="dot"></div><span class="stage">Version 1</span><h3>Synced and complete</h3><p>Encrypted sync between your computers, whiteboards to draw and scribble on, several workspaces, page history.</p><p class="st">Next</p></div>
+    <div class="ph"><div class="dot"></div><span class="stage">Version 2</span><h3>iPad and AI</h3><p>Atelier on the iPad, with a stylus. And the AI you choose, which sees only the page you show it.</p><p class="st">Later</p></div>
+    <div class="ph"><div class="dot"></div><span class="stage">After</span><h3>Not scheduled</h3><p>Windows, tags, a spell checker, calendar sync and a phone app.</p><p class="st">Someday</p></div>
+  </div>
+</section>
+
+<section class="band made" id="made">
+  <h2>Designed by a human, developed with a machine</h2>
+  <p>One independent designer, in their spare time, with Claude, Anthropic's AI, as a pair programmer. The human designs and decides, Claude writes most of the code, and <a href="https://github.com/atelier-workspace">all of it is public</a>. Your notes are never part of it: Atelier sends them to no AI.</p>
+</section>
+
+<section class="band" id="faq">
+  <div class="sec-head"><h2>Questions</h2></div>
+  <div class="faq">
+    <details><summary>Which platforms does it run on?</summary><p>Macs with Apple silicon (M1 or later) and 64-bit Linux computers. An iPad version is planned for version 2. There is no Windows or phone app for now.</p></details>
+    <details><summary>Is it really free?</summary><p>Yes, all of it. There is no paid plan, no limit and no account.</p></details>
+    <details><summary>Where are my notes?</summary><p>In a folder on your computer, in one encrypted file. They never go through a server of ours: there isn't one.</p></details>
+    <details><summary>What if I lose my notes?</summary><p>Atelier saves as you type and makes an encrypted backup every day, which you can restore from Settings. Deleted pages wait in the Bin.</p><p>Those backups are on the same computer, so copy them to another disk from time to time. When you start, Atelier gives you a recovery phrase of 24 words: it opens your backups on any computer. Keep it somewhere safe, because nobody can open your notes without it, not even us.</p></details>
+    <details><summary>What is the technology behind it?</summary><p>Atelier is written in Rust and drawn directly by your graphics card, with GPUI, the interface library of the Zed editor. No browser hides inside, which is why it opens fast and stays light. Your notes live in a SQLite database encrypted with SQLCipher.</p></details>
+    <details><summary>Will it still work in ten years?</summary><p>Nobody can promise that, so Atelier is built for you not to depend on us. It needs no server, so nothing can be switched off. Your pages export to Markdown, CSV and HTML, which any computer can read. And the code is under the AGPL licence: anyone may carry it on.</p></details>
+    <details><summary>What does "alpha" mean?</summary><p>That Atelier is young. It works every day, but things are missing and some will break. Try it next to the app you use now before you move everything.</p></details>
+  </div>
 </section>
 
 <section class="band" id="download">
   <div class="sec-head">
-    <h2>Try the alpha</h2>
+    <h2>Give your head some room</h2>
     <div class="ver"><span class="mono">{{release.tag}}</span><span>Released {{release.date}}</span><a href="release-notes.html">Release notes</a></div>
   </div>
   <div class="dl">
     <div id="dl-card-mac">
       <h3>macOS</h3>
-      <p>A disk image for Macs with Apple silicon. This build isn't notarised yet: the first time, right-click the app and choose Open.</p>
+      <p>A disk image for Macs with Apple silicon. Apple hasn't checked this build yet, so your Mac will warn you the first time: allow it in System Settings, under Privacy &amp; Security.</p>
       <a class="btn" id="dl-mac" href="{{release.macos}}"><svg class="lucide" aria-hidden="true"><use href="#i-download"/></svg>Download .dmg</a>
     </div>
     <div id="dl-card-linux">
       <h3>Linux</h3>
-      <p>An AppImage for Wayland and X11. Make it executable, then run it; nothing to install.</p>
+      <p>One file (an AppImage), for Wayland and X11. Make it executable, then run it; nothing to install.</p>
       <a class="btn" id="dl-linux" href="{{release.linux}}"><svg class="lucide" aria-hidden="true"><use href="#i-download"/></svg>Download AppImage</a>
     </div>
   </div>
@@ -211,7 +275,6 @@ fn main() {
     <span class="sp"></span>
     <a href="https://github.com/atelier-workspace">GitHub</a>
     <a href="release-notes.html">Release notes</a>
-    <a href="https://github.com/atelier-workspace/atelier-docs">Documentation</a>
     <a href="https://github.com/atelier-workspace/atelier-desktop/issues">Report a problem</a>
   </div>
 </footer>
@@ -219,5 +282,6 @@ fn main() {
 <script src="scripts/system.js"></script>
 <script src="scripts/app-sketch.js"></script>
 <script src="scripts/coming-from.js"></script>
+<script src="scripts/github-stars.js"></script>
 </body>
 </html>
