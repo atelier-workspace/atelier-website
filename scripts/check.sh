@@ -6,7 +6,9 @@
 #   1. files   every local file the page points to exists
 #   2. icons   every icon the page uses is in its SVG sprite
 #   3. hosts   the page loads nothing from hosts other than the allowed ones
-#   4. tests   the tests of the build's scripts (the release notes)
+#   4. script  the install script is valid shell
+#   5. tests   the tests of the build's scripts (the release notes) and of
+#              the install script
 #
 # Usage, from anywhere in the repository:
 #
@@ -28,7 +30,12 @@ for page in "$assembled"/*.html; do
     python3 scripts/check-page.py "$page"
 done
 
+printf '\n\033[1m==> %s\033[0m\n' "Install script"
+sh -n "$assembled/install.sh"
+echo "$assembled/install.sh: valid"
+
 printf '\n\033[1m==> %s\033[0m\n' "Script tests"
 python3 scripts/test-release-notes.py
+python3 scripts/test-install.py
 
 printf '\n\033[1;32mAll checks passed.\033[0m\n'

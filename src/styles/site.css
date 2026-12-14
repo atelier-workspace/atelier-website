@@ -1,4 +1,5 @@
-/* VOICE  calm product site, the voice of a careful independent maker
+/* VOICE  plain words first, for someone who has never used an app like this;
+          lively, for busy minds. Technical words wait for the FAQ
    IDEA   the site is drawn like the app (ADR 0044): a textured sheet (dot grid
           and grain), a flat page outlined by one stroke, and paper only for
           what floats (the navigation bar)
@@ -6,7 +7,8 @@
           atelier-desktop/src/theme/palette/ (light.rs, dark.rs) and tint.rs
    TYPE   Lora 500 for titles, Inter for text, Lilex for code and shortcut keys
    LAYOUT ruled centre column; title across the top, the window beneath; then
-          principles grid, roadmap track, comparison, downloads, footer */
+          ways to use it, why, comparison, roadmap, how it is
+          made, questions, downloads, footer */
 
 /* The palette, in Blue, the app's default tint. Light and dark come from
    the visitor's system. Each token has the name and the value of the
@@ -314,6 +316,13 @@ nav .btn {
   font-size: 14px;
 }
 
+/* The GitHub button, with its stars, beside Download. */
+.gh .stars {
+  display: inline-flex;
+  gap: 4px;
+  color: var(--text-muted);
+}
+
 /* hero */
 .hero {
   display: grid;
@@ -326,6 +335,30 @@ nav .btn {
   grid-template-columns: minmax(0,1.3fr) minmax(0,1fr);
   gap: 32px;
   align-items: end;
+}
+
+/* The app's name is the largest word of the site; what it is comes under it. */
+.hero h1 {
+  font-size: clamp(28px,3.6vw,42px);
+  line-height: 1.12;
+}
+
+.hero h1 .big-name {
+  display: block;
+  margin: 0 0 .16em -.04em;
+  font-size: clamp(54px,6.5vw,80px);
+  font-style: normal;
+  letter-spacing: -.04em;
+  line-height: .95;
+}
+
+/* Read aloud, not shown. */
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 .hero .cta {
@@ -359,17 +392,10 @@ nav .btn {
   stroke-width: 2;
 }
 
-nav .links svg {
-  width: 16px;
-  height: 16px;
-  vertical-align: -3px;
-  margin-right: 5px;
-}
-
 /* principles */
 .grid {
   display: grid;
-  grid-template-columns: repeat(4,minmax(0,1fr));
+  grid-template-columns: repeat(3,minmax(0,1fr));
   border-top: 1px solid var(--stroke);
   border-left: 1px solid var(--stroke);
   margin-top: 36px;
@@ -460,7 +486,7 @@ nav .links svg {
   background: var(--accent);
 }
 
-.ph .stage {
+.stage {
   font-size: 13px;
   color: var(--text-muted);
 }
@@ -489,6 +515,219 @@ nav .links svg {
   color: var(--accent);
 }
 
+/* ways to use it: a small drawing in the app's look, then plain words */
+.ways {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 36px 28px;
+  margin-top: 36px;
+}
+
+.ways>div {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.ways p {
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.pic {
+  position: relative;
+  height: 176px;
+  margin-bottom: 10px;
+  padding: 18px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--stroke);
+  border-radius: 10px;
+  background: var(--app-bg);
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+
+.pic.dots {
+  background: radial-gradient(var(--dot) 1px,transparent 1.2px) 0 0/18px 18px var(--app-bg);
+}
+
+.pic em,.slip {
+  border: 1px solid var(--stroke);
+  border-radius: 7px;
+  background: var(--page);
+  font-style: normal;
+}
+
+.pic em {
+  padding: 7px 9px;
+  white-space: nowrap;
+}
+
+.pic.dots em {
+  position: absolute;
+}
+
+.slip {
+  width: min(100%,230px);
+  padding: 14px;
+  display: grid;
+  gap: 8px;
+}
+
+.slip b {
+  font-weight: 600;
+}
+
+.slip small {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.slip i {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--field);
+}
+
+.slip i.short {
+  width: 60%;
+}
+
+.slip .line {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.slip mark {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--cta-soft);
+  color: var(--cta-soft-text);
+}
+
+.slip svg {
+  width: 16px;
+  height: 16px;
+  color: var(--icon);
+}
+
+.tick {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.tick::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  flex: none;
+  border: 1.5px solid var(--stroke-strong);
+  border-radius: 3px;
+}
+
+.tick.on {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.tick.on::before {
+  background: var(--check);
+  border-color: var(--check);
+}
+
+.lanes {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 8px;
+  place-items: start stretch;
+}
+
+.lanes>div {
+  display: grid;
+  gap: 7px;
+  justify-items: start;
+}
+
+.lanes em {
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.find {
+  gap: 2px;
+  padding: 6px;
+}
+
+.find .line {
+  padding: 6px 8px;
+  border-radius: 5px;
+}
+
+.find .q {
+  border-bottom: 1px solid var(--stroke-soft);
+  border-radius: 0;
+}
+
+.find .hit {
+  background: var(--selected-row);
+}
+
+.ring {
+  grid-template-columns: auto minmax(0,1fr);
+  align-items: center;
+  gap: 12px;
+}
+
+.ring span {
+  display: grid;
+  gap: 2px;
+}
+
+.ring svg {
+  width: 22px;
+  height: 22px;
+  color: var(--accent);
+}
+
+/* how it is made */
+.made {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap: 24px 32px;
+}
+
+/* questions */
+.faq {
+  margin-top: 28px;
+  border-top: 1px solid var(--stroke);
+}
+
+.faq details {
+  border-bottom: 1px solid var(--stroke);
+}
+
+.faq summary {
+  padding: 16px 0;
+  font-weight: 500;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.faq summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.faq details p {
+  max-width: 68ch;
+  padding-bottom: 16px;
+  color: var(--text-muted);
+}
+
 /* compare */
 .scroll {
   overflow-x: auto;
@@ -499,7 +738,7 @@ nav .links svg {
 }
 
 .cmp {
-  min-width: 760px;
+  min-width: 860px;
 }
 
 .cmp th,.cmp td {
@@ -522,9 +761,17 @@ nav .links svg {
 }
 
 .cmp tbody th {
+  text-align: left;
   color: var(--text);
   font-weight: 500;
   width: 22%;
+}
+
+.cmp .group th {
+  padding-top: 24px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
 }
 
 .cmp .us {
@@ -567,6 +814,19 @@ nav .links svg {
   content: "◐ ";
 }
 
+/* What the comparison's three signs mean, just above the table. */
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin-top: 28px;
+  font-size: 14px;
+}
+
+.key+.scroll {
+  margin-top: 12px;
+}
+
 .fine {
   font-size: 13px;
   color: var(--text-muted);
@@ -582,16 +842,58 @@ nav .links svg {
   margin-top: 36px;
 }
 
+/* The text takes the room left, so both buttons sit on the same line. */
 .dl>div {
   padding: 28px;
   background: var(--page);
   display: grid;
+  grid-template-rows: auto 1fr auto;
   gap: 12px;
-  align-content: start;
 }
 
 .dl>div+div {
   border-left: 1px solid var(--stroke);
+}
+
+.dl ol {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  color: var(--text-muted);
+}
+
+/* The same frame as the two download cards, just above it. */
+.term {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 12px;
+  padding: 28px;
+  border: 1px solid var(--stroke);
+  border-top: 0;
+  background: var(--page);
+}
+
+.term p {
+  color: var(--text-muted);
+}
+
+/* The command scrolls sideways rather than break: it is copied whole. */
+.cmd {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  padding: 8px 8px 8px 14px;
+}
+
+.cmd code {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  white-space: nowrap;
+  /* What is shown is what gets typed: no joined `//`. */
+  font-variant-ligatures: none;
+  user-select: all;
 }
 
 .dl p {
@@ -621,8 +923,11 @@ footer .sp {
 }
 
 @media(max-width:900px) {
-  .grid {
+  .grid,.ways {
     grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .made {
+    grid-template-columns: minmax(0,1fr);
   }
   .track {
     grid-template-columns: minmax(0,1fr);
@@ -669,13 +974,13 @@ footer .sp {
     border-left: 0;
     border-top: 1px solid var(--stroke);
   }
-  nav .links {
+  nav .links,.gh .name {
     display: none;
   }
 }
 
 @media(max-width:600px) {
-  .grid {
+  .grid,.ways {
     grid-template-columns: minmax(0,1fr);
   }
   .hide-s {

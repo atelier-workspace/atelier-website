@@ -32,7 +32,10 @@ domain, change it in `src/index.html`, `src/release-notes.html` and
 
 The version and the date the site shows are in `src/release.json`; the
 build turns them into the links of the download buttons, which point
-straight at the release's `.dmg` and `.AppImage`. When
+straight at the release's `.dmg` and `.AppImage`. The same file holds the
+checksums of the files that the install script,
+`curl -fsSL …/install.sh | sh`, downloads and checks
+([ADR 0066](../atelier-docs/adr/0066-installing-from-a-terminal.md)). When
 `atelier-desktop` publishes a release (not a release candidate), it sends
 a signal here, and the "App release" workflow
 (`.github/workflows/app-release.yml`) opens a pull request to `proto`
@@ -42,6 +45,8 @@ sketch of the app, the comparison. To record a release by hand:
 ```bash
 python3 scripts/set-release.py v0.1.0 2026-12-14
 ```
+
+It needs the network: it reads the release's `SHA256SUMS.txt`.
 
 The release notes page, `release-notes.html`, is built from
 `atelier-desktop/release-notes/X.Y.Z.md` read at each official release's
@@ -59,6 +64,7 @@ described at the top of `scripts/release_notes.py`.
 src/
   index.html             the page: its structure and its text
   release-notes.html     the release notes page; its versions are read from atelier-desktop
+  install.sh             the install script, served at the site's root
   release-notes/         notes written here for versions without notes in atelier-desktop (X.Y.Z.md)
   styles/site.css        the site: the app's palette (Blue), paper, sections
   styles/app-sketch.css  the window drawn in the first screen
@@ -67,7 +73,8 @@ src/
   scripts/system.js      macOS or Linux, found by itself: the window's buttons, the download buttons
   scripts/app-sketch.js  opening a document, dragging whiteboard cards
   scripts/coming-from.js the facts about each app (the `apps` list) and its animation
-  release.json           the latest release of the app: its tag and its date
+  scripts/copy-command.js the "Copy" button of the install command
+  release.json           the latest release of the app: its tag, date and checksums
   icons/                 the Lucide icons, one file each, with their licence
   fonts/                 Lilex 2.630, the app's code font, with its licence
   icon.png               the app's icon, 128 px
@@ -76,6 +83,7 @@ scripts/
   check.sh               the checks to run before a commit
   build.sh               builds dist/
   release_notes.py       reads src/release-notes/ for the build (its format is described there)
+  test-install.py        the tests of the install script
   serve.sh               builds dist/ and shows it on http://localhost:8000
 ```
 
