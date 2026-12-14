@@ -85,8 +85,8 @@ jobs:
 
           cat > body.md << EOF
           Atelier ${TAG#v} was released on ${RELEASE_DATE}. This pull request
-          updates the version and the date shown on the site
-          (\`src/release.json\`). Its release notes need no pull request: the
+          updates the version and the date shown on the site, and the
+          checksums the install script checks (\`src/release.json\`). Its release notes need no pull request: the
           site reads them from atelier-desktop each time it is built. Before
           merging, check what can't be updated by itself:
 

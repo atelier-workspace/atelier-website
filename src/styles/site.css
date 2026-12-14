@@ -855,6 +855,47 @@ nav .btn {
   border-left: 1px solid var(--stroke);
 }
 
+.dl ol {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  color: var(--text-muted);
+}
+
+/* The same frame as the two download cards, just above it. */
+.term {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 12px;
+  padding: 28px;
+  border: 1px solid var(--stroke);
+  border-top: 0;
+  background: var(--page);
+}
+
+.term p {
+  color: var(--text-muted);
+}
+
+/* The command scrolls sideways rather than break: it is copied whole. */
+.cmd {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  padding: 8px 8px 8px 14px;
+}
+
+.cmd code {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  white-space: nowrap;
+  /* What is shown is what gets typed: no joined `//`. */
+  font-variant-ligatures: none;
+  user-select: all;
+}
+
 .dl p {
   color: var(--text-muted);
   font-size: 15px;

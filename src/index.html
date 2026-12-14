@@ -255,7 +255,14 @@ fn main() {
   <div class="dl">
     <div id="dl-card-mac">
       <h3>macOS</h3>
-      <p>A disk image for Macs with Apple silicon. Apple hasn't checked this build yet, so your Mac will warn you the first time: allow it in System Settings, under Privacy &amp; Security.</p>
+      <div>
+        <p>A disk image for Macs with Apple silicon. Apple hasn't checked this build yet, so your Mac refuses to open it the first time:</p>
+        <ol>
+          <li>Open Atelier once, then close the warning.</li>
+          <li>Open System Settings, then Privacy &amp; Security.</li>
+          <li>Near the bottom, choose Open Anyway.</li>
+        </ol>
+      </div>
       <a class="btn" id="dl-mac" href="{{release.macos}}"><svg class="lucide" aria-hidden="true"><use href="#i-download"/></svg>Download .dmg</a>
     </div>
     <div id="dl-card-linux">
@@ -263,6 +270,15 @@ fn main() {
       <p>One file (an AppImage), for Wayland and X11. Make it executable, then run it; nothing to install.</p>
       <a class="btn" id="dl-linux" href="{{release.linux}}"><svg class="lucide" aria-hidden="true"><use href="#i-download"/></svg>Download AppImage</a>
     </div>
+  </div>
+  <div class="term">
+    <h3>Or install from a terminal</h3>
+    <p>One line, for both systems. On a Mac, it puts Atelier in Applications and it opens without that warning.</p>
+    <div class="cmd">
+      <code class="mono" id="install-command">curl -fsSL https://atelier-workspace.github.io/atelier-website/install.sh | sh</code>
+      <button type="button" class="btn" id="copy-command" hidden>Copy</button>
+    </div>
+    <p>It checks that the file is the one recorded on this site, and never touches your notes. <a href="install.sh">Read the script</a> before you run it, if you like.</p>
   </div>
   <p class="fine">Windows isn't supported for now. Each new version upgrades your workspace when it opens it, but keep your own backups while Atelier is in alpha.</p>
 </section>
@@ -282,5 +298,6 @@ fn main() {
 <script src="scripts/app-sketch.js"></script>
 <script src="scripts/coming-from.js"></script>
 <script src="scripts/github-stars.js"></script>
+<script src="scripts/copy-command.js"></script>
 </body>
 </html>
