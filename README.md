@@ -71,7 +71,7 @@ src/
   styles/coming-from.css "Coming from …?"
   styles/release-notes.css the release notes page
   scripts/system.js      macOS or Linux, found by itself: the window's buttons, the download buttons
-  scripts/app-sketch.js  opening a document, dragging whiteboard cards
+  scripts/app-sketch.js  opening a document; selecting and dragging whiteboard elements, arrows that follow
   scripts/coming-from.js the facts about each app (the `apps` list) and its animation
   scripts/copy-command.js the "Copy" button of the install command
   release.json           the latest release of the app: its tag, date and checksums

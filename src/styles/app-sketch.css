@@ -22,6 +22,12 @@
   font-family: Inter,sans-serif;
 }
 
+/* Over a whiteboard the dots follow its pan and zoom (app-sketch.js sets the variables). */
+.win[data-kind=whiteboard] {
+  background-size: var(--dot-size,18px) var(--dot-size,18px);
+  background-position: var(--pan-x,9px) var(--pan-y,9px);
+}
+
 .win::before {
   content: "";
   position: absolute;
@@ -41,6 +47,7 @@
 /* sidebar: pinned, transparent on the paper */
 .side {
   position: relative;
+  z-index: 1;
   padding: 12px;
   display: flex;
   flex-direction: column;
@@ -76,6 +83,84 @@
    default (window_frame.rs): close, maximise, minimise. */
 .win[data-os=linux] .lights {
   display: none;
+}
+
+.navs {
+  position: absolute;
+  right: 14px;
+  top: 12px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--icon);
+}
+
+.navs svg {
+  width: 16px;
+  height: 16px;
+}
+
+.navs .off {
+  opacity: .35;
+}
+
+.tree {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.foot {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: auto;
+}
+
+.adds {
+  display: flex;
+  gap: 2px;
+}
+
+.adds svg {
+  width: 28px;
+  height: 28px;
+  padding: 6px;
+  box-sizing: border-box;
+  border-radius: 7px;
+  color: var(--icon);
+}
+
+/* Over a whiteboard the pinned sidebar stands in three pills: opaque,
+   outlined, with the toolbar's shadow (ADR 0075). */
+.float {
+  border: 1px solid transparent;
+  border-radius: 9px;
+  transition: background-color .25s,border-color .25s,box-shadow .25s,padding .25s;
+}
+
+.win[data-kind=whiteboard] .side {
+  gap: 8px;
+}
+
+.win[data-kind=whiteboard] .float {
+  background: var(--page);
+  border-color: var(--stroke);
+  border-radius: 12px;
+  box-shadow: 0 2px 10px var(--lift);
+}
+
+.win[data-kind=whiteboard] .search {
+  margin-bottom: 0;
+}
+
+.win[data-kind=whiteboard] .tree,.win[data-kind=whiteboard] .foot {
+  padding: 6px;
+}
+
+.win[data-kind=whiteboard] .doc {
+  border-radius: 8px;
 }
 
 .search {
@@ -182,10 +267,37 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 0 16px;
+  padding: 0 15px;
+  border: 1px solid transparent;
+  border-radius: 12px;
   color: var(--text-muted);
   font-size: 14px;
   z-index: 2;
+  transition: background-color .25s,border-color .25s,box-shadow .25s;
+}
+
+.star {
+  display: grid;
+  place-items: center;
+  color: var(--icon);
+}
+
+.star svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Over a whiteboard the path and the title sit in an opaque capsule, in
+   line with the sidebar's search (ADR 0070, 0077). */
+.main[data-kind=whiteboard] .topbar {
+  right: auto;
+  left: 8px;
+  height: 36px;
+  padding: 0 10px 0 12px;
+  gap: 10px;
+  background: var(--page);
+  border-color: var(--stroke);
+  box-shadow: 0 2px 10px var(--lift);
 }
 
 .topbar .crumb {
@@ -438,25 +550,62 @@
   --strength: .2;
 }
 
-/* whiteboard */
-.board {
-  inset: 48px 0 0 0;
+/* whiteboard: it fills the main area, on the app's dots; what floats over it is opaque and outlined (theme/whiteboard.rs) */
+.view.board {
+  inset: 0;
+  /* What is moved off the board passes under the sidebar's pills; the window clips it. */
+  overflow: visible;
+
+  cursor: grab;
 }
 
-.board .wb-title {
-  position: absolute;
-  left: 18px;
-  top: 6px;
-  font-weight: 700;
-  font-size: 24px;
-  line-height: 1.2;
-  display: flex;
-  gap: 10px;
-  align-items: center;
+.view.board.panning {
+  cursor: grabbing;
 }
+
+/* What the pan and the zoom move: the elements and their arrows. */
+.world {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+}
+
+.el {
+  position: absolute;
+  z-index: 2;
+  box-sizing: border-box;
+  color: var(--text);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.el.drag {
+  cursor: grabbing;
+}
+
+.el.sel {
+  outline: 1.5px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* The square handles of a selected element (they only show, here). */
+.hd {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  box-sizing: border-box;
+  background: var(--page);
+  border: 1.5px solid var(--accent);
+  pointer-events: none;
+}
+
+.hd.nw { left: -8px; top: -8px; }
+.hd.ne { right: -8px; top: -8px; }
+.hd.sw { left: -8px; bottom: -8px; }
+.hd.se { right: -8px; bottom: -8px; }
 
 .card {
-  position: absolute;
   width: 200px;
   height: 52px;
   display: flex;
@@ -467,49 +616,238 @@
   background: var(--page);
   border: 1px solid var(--stroke);
   font-size: 14px;
-  cursor: grab;
-  user-select: none;
-  touch-action: none;
   white-space: nowrap;
-}
-
-.card.drag {
-  cursor: grabbing;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 .5px var(--accent);
-  z-index: 3;
 }
 
 .card span {
   font-size: 17px;
 }
 
-.tools {
-  position: absolute;
-  left: 50%;
-  bottom: 16px;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 2px;
-  padding: 4px;
+/* A page shown by its content. */
+.page {
+  width: 210px;
+  padding: 14px;
   border-radius: 10px;
   background: var(--page);
   border: 1px solid var(--stroke);
 }
 
+.page .pt {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.page p {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.page .todo {
+  margin: 3px 0;
+  font-size: 12.5px;
+}
+
+.shape {
+  --ink: light-dark(oklch(.55 .12 150), oklch(.76 .12 150));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 150px;
+  height: 54px;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  background: color-mix(in oklch,var(--ink) 12%,var(--page));
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.shape.ellipse {
+  height: 76px;
+  border-radius: 50%;
+}
+
+.shape.pill {
+  --ink: var(--accent);
+  width: 176px;
+  border-radius: 27px;
+}
+
+.el.table table {
+  width: auto;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border: 1.5px solid var(--stroke-strong);
+  border-radius: 6px;
+  background: var(--page);
+  font-size: 13px;
+}
+
+.el.table th,.el.table td {
+  padding: 8px 12px;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.el.table th {
+  background: var(--field);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.el.table tr:last-child td {
+  border-bottom: 0;
+}
+
+.free {
+  padding: 2px 4px;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.stroke {
+  padding: 4px;
+}
+
+.stroke svg {
+  display: block;
+  width: 190px;
+  height: 14px;
+}
+
+.stroke path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* A section is grabbed by its title only, so what lies inside it stays reachable. */
+.section {
+  z-index: 0;
+  pointer-events: none;
+  border: 1.5px solid var(--stroke-strong);
+  border-radius: 10px;
+}
+
+.section .st {
+  position: absolute;
+  left: 10px;
+  top: 6px;
+  padding: 2px 6px;
+  font-size: 18px;
+  font-weight: 600;
+  pointer-events: auto;
+  cursor: grab;
+}
+
+/* Arrows follow what they join (app-sketch.js). */
+.board-links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.link path {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.link text {
+  fill: var(--text-muted);
+  font-size: 13px;
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--app-bg);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+.tools {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  z-index: 3;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 5px;
+  border-radius: 12px;
+  background: var(--page);
+  border: 1px solid var(--stroke);
+  box-shadow: 0 2px 10px var(--lift);
+}
+
 .tools span {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 6px;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
   color: var(--icon);
+}
+
+.tools .lit {
+  background: color-mix(in oklch,var(--accent) 12%,transparent);
+  color: var(--accent);
+}
+
+.tools i {
+  width: 1px;
+  height: 20px;
+  margin: 0 4px;
+  background: var(--stroke);
 }
 
 .tools svg {
   width: 18px;
   height: 18px;
   stroke-width: 1.75;
+}
+
+.zoom {
+  position: absolute;
+  right: 14px;
+  bottom: 19px;
+  z-index: 3;
+  padding: 0 12px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--page);
+  border: 1px solid var(--stroke);
+  box-shadow: 0 2px 10px var(--lift);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.zoom:hover {
+  color: var(--text);
+}
+
+@media(max-width:1040px) {
+  .hide-m,.tools .hide-m {
+    display: none;
+  }
 }
 
 @media(max-width:720px) {
@@ -526,7 +864,16 @@
     gap: 4px;
     padding: 8px 8px 0;
   }
-  .side .lights,.win[data-os] .side .gtk,.side .search,.side b,.doc.muted {
+  .side .lights,.win[data-os] .side .gtk,.side .search,.side b,.foot,.navs {
+    display: none;
+  }
+  .tree {
+    display: contents;
+  }
+  .shape.ellipse {
+    width: 120px;
+  }
+  .zoom {
     display: none;
   }
   .sheet {
@@ -538,16 +885,13 @@
   .view {
     inset: 48px 8px 0 8px;
   }
-  .board {
-    inset: 48px 0 0 0;
-  }
   .inner {
     padding: 0 18px 32px;
   }
   .db .inner {
     padding: 24px 16px 32px;
   }
-  .hide-s {
+  .hide-s,.tools .hide-s {
     display: none;
   }
 }
