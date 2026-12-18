@@ -56,16 +56,22 @@
       <div class="side" role="navigation" aria-label="Documents">
         <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="gtk" aria-hidden="true"><span><svg class="lucide"><use href="#i-x"/></svg></span><span><svg class="lucide"><use href="#i-square"/></svg></span><span><svg class="lucide"><use href="#i-minus"/></svg></span></span>
-        <span class="search"><svg class="lucide"><use href="#i-search"/></svg>Search</span>
-        <b>Documents</b>
-        <button type="button" class="doc" data-doc="welcome" aria-current="true"><span class="ic">👋</span>Welcome to Atelier</button>
-        <button type="button" class="doc" data-doc="reading"><span class="ic">📚</span>Reading list</button>
-        <button type="button" class="doc" data-doc="garden"><span class="ic">🌱</span>Garden ideas</button>
-        <span class="doc muted"><svg class="lucide"><use href="#i-trash-2"/></svg>Bin</span>
+        <span class="navs" aria-hidden="true"><svg class="lucide"><use href="#i-arrow-left"/></svg><svg class="lucide off"><use href="#i-arrow-right"/></svg></span>
+        <span class="search float"><svg class="lucide"><use href="#i-search"/></svg>Search</span>
+        <div class="tree float">
+          <b>Documents</b>
+          <button type="button" class="doc" data-doc="welcome" aria-current="true"><span class="ic">👋</span>Welcome to Atelier</button>
+          <button type="button" class="doc" data-doc="reading"><span class="ic">📚</span>Reading list</button>
+          <button type="button" class="doc" data-doc="garden"><span class="ic">🌱</span>Garden ideas</button>
+        </div>
+        <div class="foot float">
+          <span class="adds" aria-hidden="true"><svg class="lucide"><use href="#i-square-pen"/></svg><svg class="lucide"><use href="#i-database"/></svg><svg class="lucide"><use href="#i-presentation"/></svg></span>
+          <span class="doc muted"><svg class="lucide"><use href="#i-trash-2"/></svg>Bin</span>
+        </div>
       </div>
       <div class="main" id="main" data-kind="page">
         <div class="sheet"></div>
-        <div class="topbar"><span class="crumb" id="crumb"><span>👋</span>Welcome to Atelier</span>
+        <div class="topbar"><span class="crumb" id="crumb"><span>👋</span>Welcome to Atelier</span><span class="star" aria-hidden="true"><svg class="lucide"><use href="#i-star"/></svg></span>
         </div>
 
         <article class="view on" data-view="welcome">
@@ -105,13 +111,50 @@ fn main() {
         </article>
 
         <article class="view board" data-view="garden" id="board">
-          <div class="wb-title"><span>🌱</span>Garden ideas</div>
-          <div class="card" style="left:6%;top:70px"><span>🥕</span>Raised beds</div>
-          <div class="card" style="left:44%;top:56px"><span>💧</span>Watering plan</div>
-          <div class="card" style="left:14%;top:170px"><span>🍅</span>Tomato varieties</div>
-          <div class="card" style="left:52%;top:190px"><span>📒</span>Seed catalogue</div>
-          <div class="card" style="left:30%;top:290px"><span>🪱</span>Compost notes</div>
-          <div class="tools" aria-hidden="true"><span><svg class="lucide"><use href="#i-file-text"/></svg></span><span><svg class="lucide"><use href="#i-database"/></svg></span><span><svg class="lucide"><use href="#i-presentation"/></svg></span></div>
+          <div class="world" id="world">
+            <svg class="board-links" id="links" aria-hidden="true">
+              <g class="link" data-from="beds" data-to="compost"><path/><text>scraps</text></g>
+              <g class="link" data-from="sheet" data-to="seeds"><path/><text>order</text></g>
+            </svg>
+            <div class="el section" data-id="planting" style="left:3%;top:60px;width:45%;height:300px"><span class="st">Planting</span></div>
+            <div class="el page" data-id="beds" style="left:5.5%;top:112px">
+              <div class="pt"><span>🥕</span>Raised beds</div>
+              <p>Four beds, a metre wide, so nothing is out of reach.</p>
+              <div class="todo done"><i></i><span>Order the timber</span></div>
+              <div class="todo"><i></i><span>Build the frames</span></div>
+            </div>
+            <div class="el card" data-id="water" style="left:5.5%;top:282px"><span>💧</span>Watering plan</div>
+            <div class="el shape ellipse" data-id="compost" style="left:60%;top:76px"><span>🪱</span>Compost</div>
+            <div class="el table hide-s" data-id="sheet" style="left:52%;top:180px">
+              <table><thead><tr><th>Crop</th><th>Sow</th><th>Pick</th></tr></thead>
+              <tbody><tr><td>Tomato</td><td>April</td><td>August</td></tr><tr><td>Beans</td><td>May</td><td>July</td></tr></tbody></table>
+            </div>
+            <div class="el shape pill hide-s" data-id="seeds" style="left:58%;top:336px"><span>📒</span>Seed catalogue</div>
+            <div class="el free hide-s" data-id="note" style="left:30%;top:408px">Ask Nour for spare seeds</div>
+            <div class="el stroke hide-s" data-id="underline" style="left:30%;top:436px"><svg viewBox="0 0 190 14" aria-hidden="true"><path d="M3 9c14-8 22 4 36-2s24 5 40-1 26 4 44-1 28 3 44-1 18 2 20 1"/></svg></div>
+          </div>
+          <div class="tools" aria-hidden="true">
+            <span class="lit"><svg class="lucide"><use href="#i-mouse-pointer-2"/></svg></span>
+            <i></i>
+            <span><svg class="lucide"><use href="#i-pen"/></svg></span>
+            <span class="hide-s"><svg class="lucide"><use href="#i-highlighter"/></svg></span>
+            <span class="hide-s"><svg class="lucide"><use href="#i-eraser"/></svg></span>
+            <i></i>
+            <span><svg class="lucide"><use href="#i-shapes"/></svg></span>
+            <span><svg class="lucide"><use href="#i-arrow-curved"/></svg></span>
+            <i></i>
+            <span><svg class="lucide"><use href="#i-type"/></svg></span>
+            <span class="hide-s"><svg class="lucide"><use href="#i-section"/></svg></span>
+            <span class="hide-s"><svg class="lucide"><use href="#i-table"/></svg></span>
+            <i class="hide-s hide-m"></i>
+            <span class="hide-s hide-m"><svg class="lucide"><use href="#i-file-text"/></svg></span>
+            <span class="hide-s hide-m"><svg class="lucide"><use href="#i-database"/></svg></span>
+            <span class="hide-s hide-m"><svg class="lucide"><use href="#i-presentation"/></svg></span>
+            <i class="hide-s hide-m"></i>
+            <span class="hide-s hide-m"><svg class="lucide"><use href="#i-at-sign"/></svg></span>
+            <span class="hide-s hide-m"><svg class="lucide"><use href="#i-image"/></svg></span>
+          </div>
+          <button type="button" class="zoom" id="zoom" title="Back to 100 %">100 %</button>
         </article>
       </div>
     </div>
@@ -135,7 +178,7 @@ fn main() {
     </div>
     <div>
       <div class="pic dots" aria-hidden="true"><em style="left:7%;top:16%">🎬 Short film</em><em style="left:52%;top:10%">💡 Opening scene</em><em style="left:26%;top:44%">🎵 Soundtrack</em><em style="left:56%;top:68%">📍 Places</em><em style="left:6%;top:74%">👥 Cast</em></div>
-      <h3>Brainstorm</h3><p>Throw ideas on a whiteboard, push them around, see the whole picture. Every card opens as a full page. Drawing and arrows are on their way.</p>
+      <h3>Brainstorm</h3><p>Throw ideas on a whiteboard: shapes, text, arrows that follow what they join, and drawing by hand. Pages and tables sit on it too, and every card opens as a full page.</p>
     </div>
     <div>
       <div class="pic" aria-hidden="true"><div class="slip wide"><span class="line">Same mood as <mark>🎵 Soundtrack</mark></span><i></i><small>Mentioned in</small><span class="line">🎬 Short film</span><span class="line">📓 Monday notes</span></div></div>
@@ -159,10 +202,10 @@ fn main() {
   </div>
   <div class="grid">
     <div><svg class="lucide" aria-hidden="true"><use href="#i-zap"/></svg><h3>Light and fast</h3><p>25 MB to download, open in under half a second, even with 2,000 pages. It keeps up when you think fast.</p></div>
-    <div><svg class="lucide" aria-hidden="true"><use href="#i-presentation"/></svg><h3>Whiteboards included</h3><p>Pages, tables and whiteboards live in the same app, so an idea never has to change tools. Whiteboards are still simple, and growing.</p></div>
+    <div><svg class="lucide" aria-hidden="true"><use href="#i-presentation"/></svg><h3>Whiteboards included</h3><p>Pages, tables and whiteboards live in the same app, so an idea never has to change tools. Draw, connect and group, then show a board inside a page.</p></div>
     <div><svg class="lucide" aria-hidden="true"><use href="#i-lock"/></svg><h3>Private</h3><p>No account and no tracking. Everything is encrypted on your computer, and only you have the key.</p></div>
     <div><svg class="lucide" aria-hidden="true"><use href="#i-house"/></svg><h3>Yours to keep</h3><p>Free, open source and complete without the internet. Take everything out whenever you like, in formats other apps can read.</p></div>
-    <div><svg class="lucide" aria-hidden="true"><use href="#i-history"/></svg><h3>Nothing gets lost</h3><p>Saved as you type and backed up every day. What you delete waits in the Bin until you empty it.</p></div>
+    <div><svg class="lucide" aria-hidden="true"><use href="#i-history"/></svg><h3>Nothing gets lost</h3><p>Saved as you type, backed up every day, and every page keeps its earlier versions. What you delete waits in the Bin until you empty it.</p></div>
     <div><svg class="lucide" aria-hidden="true"><use href="#i-shapes"/></svg><h3>Finished with care</h3><p>Light and dark, colours that follow your system, shortcuts for what you do all day. Small details get real time here.</p></div>
   </div>
   <p class="fine">Measured with Atelier 0.0.8 on a Mac with an M4 chip. A page of 10,000 blocks uses about 150 MB of memory.</p>
@@ -198,14 +241,14 @@ fn main() {
       <tr class="group"><th colspan="6" scope="colgroup">Writing and organising</th></tr>
       <tr><th>Pages made of blocks</th><td class="us"><span class="y">Yes</span></td><td><span class="y">Yes</span></td><td><span class="p">Text files</span></td><td><span class="y">Yes</span></td><td><span class="y">Yes</span></td></tr>
       <tr><th>Ways to see a table</th><td class="us"><span class="y">Table, board, gallery</span></td><td><span class="y">The most: calendar, timeline, charts…</span></td><td><span class="y">Table, board, cards, list, map</span></td><td><span class="y">Table, board, gallery, calendar, timeline…</span></td><td><span class="y">Table, board, gallery, list, calendar</span></td></tr>
-      <tr><th>Whiteboard</th><td class="us"><span class="p">Early</span></td><td><span class="n">No</span></td><td><span class="y">Canvas</span></td><td><span class="n">No</span></td><td><span class="n">No</span></td></tr>
+      <tr><th>Whiteboard</th><td class="us"><span class="y">Shapes, arrows, drawing</span></td><td><span class="n">No</span></td><td><span class="y">Canvas</span></td><td><span class="n">No</span></td><td><span class="n">No</span></td></tr>
       <tr><th>AI</th><td class="us"><span class="n">In version 2</span></td><td><span class="p">Trial, then paid</span></td><td><span class="p">With plugins</span></td><td><span class="p">Trial, then paid</span></td><td><span class="p">Through other tools</span></td></tr>
-      <tr><th>Earlier versions of a page</th><td class="us"><span class="p">Daily backups</span></td><td><span class="p">7 days free, then 30 or more</span></td><td><span class="y">Yes</span></td><td><span class="p">7 days free, then 90</span></td><td><span class="y">Yes</span></td></tr>
+      <tr><th>Earlier versions of a page</th><td class="us"><span class="y">Yes, and daily backups</span></td><td><span class="p">7 days free, then 30 or more</span></td><td><span class="y">Yes</span></td><td><span class="p">7 days free, then 90</span></td><td><span class="y">Yes</span></td></tr>
       <tr><th>Plugins and connections</th><td class="us"><span class="n">No</span></td><td><span class="y">Many</span></td><td><span class="y">Thousands</span></td><td><span class="p">A few</span></td><td><span class="p">A few</span></td></tr>
       <tr class="group"><th colspan="6" scope="colgroup">Everywhere, with others</th></tr>
       <tr><th>Computers</th><td class="us"><span class="p">Mac, Linux</span></td><td><span class="p">Mac, Windows, web</span></td><td><span class="y">Mac, Windows, Linux</span></td><td><span class="y">Mac, Windows, Linux, web</span></td><td><span class="y">Mac, Windows, Linux</span></td></tr>
       <tr><th>Phone and tablet</th><td class="us"><span class="n">iPad in version 2</span></td><td><span class="y">Yes</span></td><td><span class="y">Yes</span></td><td><span class="y">Yes</span></td><td><span class="y">Yes</span></td></tr>
-      <tr><th>Sync between devices</th><td class="us"><span class="n">Coming in version 1</span></td><td><span class="y">Yes</span></td><td><span class="p">Paid, or your own</span></td><td><span class="y">Yes</span></td><td><span class="y">Yes</span></td></tr>
+      <tr><th>Sync between devices</th><td class="us"><span class="p">On your local network</span></td><td><span class="y">Yes</span></td><td><span class="p">Paid, or your own</span></td><td><span class="y">Yes</span></td><td><span class="y">Yes</span></td></tr>
       <tr><th>Writing together</th><td class="us"><span class="n">Not planned</span></td><td><span class="y">Yes</span></td><td><span class="p">Shared vaults, paid</span></td><td><span class="y">Yes</span></td><td><span class="p">Shared spaces</span></td></tr>
       <tr><th>Publishing to the web</th><td class="us"><span class="p">Export as web pages</span></td><td><span class="y">Yes</span></td><td><span class="p">$8 a month</span></td><td><span class="y">Yes</span></td><td><span class="y">Yes</span></td></tr>
     </tbody>
@@ -222,8 +265,8 @@ fn main() {
   </div>
   <div class="track">
     <div class="ph done"><div class="dot"></div><span class="stage">So far</span><h3>The foundations</h3><p>Pages, tables, reminders, tabs, favourites, imports, encryption and backups.</p><p class="st">Done</p></div>
-    <div class="ph now"><div class="dot"></div><span class="stage">Version 0</span><h3>Everyday app</h3><p>Text, pictures and arrows on whiteboards, simple tables in pages, then the first stable release.</p><p class="st">In progress</p></div>
-    <div class="ph"><div class="dot"></div><span class="stage">Version 1</span><h3>Synced and complete</h3><p>Encrypted sync between your computers, whiteboards to draw and scribble on, several workspaces, page history.</p><p class="st">Next</p></div>
+    <div class="ph done"><div class="dot"></div><span class="stage">Version 0</span><h3>Everyday app</h3><p>Pages, tables and whiteboards with shapes, arrows and drawing, page history, and sync on your local network. The first stable release, 0.1.</p><p class="st">Done</p></div>
+    <div class="ph now"><div class="dot"></div><span class="stage">Version 1</span><h3>Finished and synced</h3><p>Sync through a cloud folder, a signed Mac app, several workspaces, reminders on Linux and more kinds of blocks.</p><p class="st">In progress</p></div>
     <div class="ph"><div class="dot"></div><span class="stage">Version 2</span><h3>iPad and AI</h3><p>Atelier on the iPad, with a stylus. And the AI you choose, which sees only the page you show it.</p><p class="st">Later</p></div>
     <div class="ph"><div class="dot"></div><span class="stage">After</span><h3>Not scheduled</h3><p>Windows, tags, a spell checker, calendar sync and a phone app.</p><p class="st">Someday</p></div>
   </div>
